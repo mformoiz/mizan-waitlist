@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ميزان — تطبيق حساب السعرات للأكل السعودي</title>
+<meta name="description" content="احسب سعراتك وبروتينك في ثانيتين — بالعربي، وبسكانر باركود مجاني.">
+<meta name="theme-color" content="#059669">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white' font-family='Arial'%3E%D9%85%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#f6f8f7; --slate-900:#0f172a; --slate-700:#334155; --slate-600:#475569; --slate-500:#64748b;
+  --line:#e2e8f0; --emerald:#059669; --emerald-dark:#047857; --emerald-deep:#065f46; --mint:#d1fae5; --mint-soft:#ecfdf5;
+  --radius:22px; --shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px -12px rgba(15,23,42,.14);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--slate-900);font-family:"Cairo","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;overflow-x:hidden}
+html[dir="ltr"] body{font-family:"Inter","Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.en{display:none}
+html[lang="en"] .ar{display:none}
+html[lang="en"] .en{display:revert}
+html[lang="en"] span.en,html[lang="en"] b.en{display:inline}
+html[lang="en"] div.en,html[lang="en"] p.en,html[lang="en"] h1.en,html[lang="en"] h2.en,html[lang="en"] h3.en,html[lang="en"] li.en{display:block}
+html[lang="en"] li.en{display:list-item}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px;
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#10b981,#047857);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:0 6px 14px -6px rgba(5,150,105,.6)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang-btn{border:1px solid var(--line);background:#fff;color:var(--slate-900);font:inherit;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.lang-btn:hover{border-color:var(--emerald);color:var(--emerald-dark)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;padding:14px 24px;min-height:50px;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--emerald);color:#fff;box-shadow:0 10px 24px -10px rgba(5,150,105,.7)}
+.btn-primary:hover{background:var(--emerald-dark)}
+.btn-dark{background:var(--slate-900);color:#fff}
+.btn-ghost{background:#fff;color:var(--slate-900);border:1px solid var(--line)}
+.btn-sm{padding:9px 16px;min-height:40px;font-size:14px}
+.btn-block{width:100%}
+:focus-visible{outline:3px solid #6ee7b7;outline-offset:2px}
+
+/* Hero */
+.hero{position:relative;padding:48px 0 24px;background:radial-gradient(900px 420px at 80% -10%,#d1fae5 0%,rgba(209,250,229,0) 60%),linear-gradient(#ffffff,#f8fafc)}
+.hero-grid{display:grid;gap:36px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--mint-soft);color:var(--emerald-deep);border:1px solid #a7f3d0;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--emerald)}
+h1{font-size:clamp(30px,6.4vw,52px);line-height:1.25;margin:18px 0 16px;font-weight:800;letter-spacing:-.01em}
+html[dir="ltr"] h1{line-height:1.12;letter-spacing:-.025em}
+.sub{font-size:clamp(17px,2.4vw,20px);color:var(--slate-700);margin:0 0 26px;max-width:620px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--slate-600);font-size:14.5px;font-weight:600}
+.trust span::before{content:"✓";color:var(--emerald);font-weight:800;margin-inline-end:6px}
+.hero-phone{display:flex;justify-content:center}
+
+section{padding:64px 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 36px}
+.section-head h2{font-size:clamp(26px,4.4vw,38px);line-height:1.3;margin:0 0 10px;font-weight:800}
+.section-head p{margin:0;color:var(--slate-600);font-size:17px}
+.eyebrow{color:var(--emerald-dark);font-weight:800;font-size:14px;letter-spacing:.02em;margin-bottom:8px}
+
+/* Benefits */
+.benefits{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.icon{width:48px;height:48px;border-radius:14px;background:var(--mint);color:var(--emerald-deep);display:grid;place-items:center;margin-bottom:16px}
+.icon svg{width:26px;height:26px}
+.card h3{margin:0 0 8px;font-size:20px;font-weight:800}
+.card p{margin:0;color:var(--slate-600)}
+
+/* Phones */
+.screens{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.phones{display:grid;gap:36px;justify-items:center}
+.phone-item{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;max-width:340px}
+.caption{text-align:center}
+.caption h3{margin:0 0 4px;font-size:19px;font-weight:800}
+.caption p{margin:0;color:var(--slate-600);font-size:15px}
+.phone{width:290px;max-width:100%;aspect-ratio:290/600;border-radius:46px;background:#0b1220;padding:10px;box-shadow:0 30px 60px -24px rgba(15,23,42,.45),0 0 0 2px #1e293b inset;position:relative;flex:none}
+.screen{position:relative;width:100%;height:100%;border-radius:37px;background:#f8fafc;overflow:hidden;color:var(--slate-900);font-size:12px;line-height:1.45}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:14px;background:#0b1220;z-index:5}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 4px;font-size:11px;font-weight:700;direction:ltr}
+.app{padding:10px 14px 14px;height:calc(100% - 34px);display:flex;flex-direction:column;gap:10px}
+.apptitle{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:16px}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:800;white-space:nowrap}
+.badge-green{background:#059669;color:#fff}
+.badge-mint{background:var(--mint);color:var(--emerald-deep)}
+.badge-dark{background:var(--slate-900);color:#fff}
+
+/* Scanner screen */
+.camera{position:relative;border-radius:22px;background:linear-gradient(160deg,#1f2937,#0f172a);height:250px;overflow:hidden;flex:none}
+.yog{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#ffffff,#e5e7eb 70%,#cbd5e1);box-shadow:0 12px 24px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.yog .lid{position:absolute;top:-6px;width:126px;height:22px;border-radius:50%;background:linear-gradient(#34d399,#059669)}
+.yog b{color:#047857;font-size:15px;margin-top:10px}
+.yog small{color:#334155;font-size:9px;font-weight:700}
+.barcode{display:flex;gap:2px;height:16px;margin-top:4px;direction:ltr}
+.barcode i{display:block;background:#0f172a;width:2px}
+.barcode i:nth-child(3n){width:4px}.barcode i:nth-child(4n){width:1px}
+.scanframe{position:absolute;inset:34px 30px;border-radius:16px}
+.scanframe::before,.scanframe::after,.scanframe span::before,.scanframe span::after{content:"";position:absolute;width:26px;height:26px;border:3px solid #6ee7b7}
+.scanframe::before{top:0;left:0;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+.scanframe::after{top:0;right:0;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.scanframe span::before{bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 10px}
+.scanframe span::after{bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.laser{position:absolute;left:36px;right:36px;top:50%;height:2px;background:#34d399;box-shadow:0 0 12px #34d399;animation:scan 2.4s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateY(-70px)}50%{transform:translateY(70px)}}
+@media (prefers-reduced-motion:reduce){.laser{animation:none}}
+.result{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow)}
+.result .top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.result .name{font-weight:800;font-size:13px}
+.result .meta{color:var(--slate-600);font-size:11px}
+.macros{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.macros div{background:var(--mint-soft);border-radius:12px;text-align:center;padding:6px 2px}
+.macros b{display:block;font-size:14px;color:var(--emerald-deep)}
+.macros small{color:var(--slate-600);font-size:10px;font-weight:600}
+.addbtn{margin-top:auto;background:var(--emerald);color:#fff;border-radius:14px;text-align:center;padding:11px;font-weight:800;font-size:13px}
+
+/* Search screen */
+.searchbox{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;color:var(--slate-600);font-weight:600}
+.chips{display:flex;gap:6px;overflow:hidden}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.chip.on{background:var(--slate-900);color:#fff;border-color:var(--slate-900)}
+.food{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 11px;display:grid;gap:4px}
+.food .row1{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.food .fname{font-weight:800;font-size:12.5px}
+.food .portion{color:var(--slate-600);font-size:10.5px;font-weight:600}
+.food .mrow{display:flex;gap:10px;font-size:11px;font-weight:700;color:var(--slate-700)}
+.food .mrow b{color:var(--emerald-deep)}
+.verified{background:var(--mint);color:var(--emerald-deep);border-radius:999px;padding:2px 7px;font-size:9.5px;font-weight:800;white-space:nowrap}
+.src{color:var(--slate-500);font-size:9.5px;font-weight:600}
+
+/* Dashboard */
+.rings{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;align-items:center;gap:10px}
+.ringwrap{position:relative;width:118px;height:118px;flex:none}
+.ringwrap svg{transform:rotate(-90deg);width:100%;height:100%}
+.ringcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ringcenter b{font-size:20px;line-height:1}
+.ringcenter small{font-size:9.5px;color:var(--slate-600);font-weight:700}
+.legend{display:grid;gap:8px;flex:1}
+.legend div{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700}
+.legend i{width:10px;height:10px;border-radius:50%;flex:none}
+.legend b{margin-inline-start:auto}
+.copybtn{background:var(--slate-900);color:#fff;border-radius:14px;text-align:center;padding:10px;font-weight:800;font-size:12.5px}
+.meal{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.meal b{font-size:12px}
+.meal small{display:block;color:var(--slate-600);font-size:10px;font-weight:600}
+.meal .kc{font-weight:800;color:var(--emerald-deep);font-size:12px;white-space:nowrap}
+.tabbar{margin-top:auto;display:flex;justify-content:space-around;background:#fff;border:1px solid var(--line);border-radius:16px;padding:7px 4px;font-size:10px;font-weight:700;color:var(--slate-600)}
+.tabbar .on{color:var(--emerald-dark)}
+
+/* Pricing / forms */
+.forms{display:grid;gap:20px}
+.formcard{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.formcard.founder{background:linear-gradient(160deg,#064e3b,#065f46 60%,#047857);color:#fff;border-color:transparent}
+.formcard h3{margin:10px 0 6px;font-size:24px;font-weight:800}
+.formcard .desc{margin:0 0 18px;color:var(--slate-600)}
+.formcard.founder .desc{color:#d1fae5}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.price b{font-size:40px;line-height:1;font-weight:800}
+.price s{color:#a7f3d0;font-weight:600}
+.perks{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:7px;font-weight:600;font-size:15px}
+.perks li::before{content:"✓";font-weight:800;margin-inline-end:8px;color:var(--emerald)}
+.founder .perks li::before{color:#6ee7b7}
+label{display:block;font-weight:700;font-size:14.5px;margin:12px 0 6px;color:var(--slate-900)}
+.founder label{color:#fff}
+.opt{font-weight:500;color:var(--slate-500)}
+.founder .opt{color:#a7f3d0}
+input,select{width:100%;font:inherit;font-size:16px;color:#0f172a;background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;padding:13px 14px;min-height:50px;-webkit-appearance:none;appearance:none}
+input::placeholder{color:#64748b;opacity:1}
+input:focus,select:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 4px rgba(16,185,129,.2)}
+input.invalid{border-color:#dc2626}
+.err{color:#b91c1c;font-weight:700;font-size:13.5px;margin-top:6px;min-height:0}
+.founder .err{color:#fecaca}
+form .btn{margin-top:18px}
+.fine{font-size:13px;color:var(--slate-600);margin:12px 0 0;text-align:center}
+.founder .fine{color:#d1fae5}
+.counter{display:flex;align-items:center;gap:10px;background:var(--mint-soft);border:1px solid #a7f3d0;color:var(--emerald-deep);border-radius:14px;padding:10px 14px;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.counter b{font-size:20px}
+.founder .counter{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.confirm{display:none;border-radius:18px;padding:20px;background:#ecfdf5;border:2px solid #059669;color:#064e3b;margin-top:8px}
+.confirm.show{display:block}
+.confirm h4{margin:0 0 6px;font-size:20px;color:#064e3b;font-weight:800}
+.confirm p{margin:0 0 10px;color:#065f46;font-weight:600}
+.confirm .btn{margin-top:6px}
+.check{width:44px;height:44px;border-radius:50%;background:#059669;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;margin-bottom:10px}
+.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* FAQ / footer */
+.faq{display:grid;gap:12px;max-width:760px;margin:0 auto}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+summary{font-weight:800;cursor:pointer;font-size:16.5px}
+details p{color:var(--slate-600);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--slate-600);font-size:14px;text-align:center}
+footer .brand{justify-content:center;font-size:18px;margin-bottom:8px}
+
+@media (min-width:760px){
+  .hero{padding:72px 0 40px}
+  .hero-grid{grid-template-columns:1.15fr .85fr}
+  .benefits{grid-template-columns:repeat(3,1fr)}
+  .phones{grid-template-columns:repeat(3,1fr);gap:24px}
+  .forms{grid-template-columns:1fr 1fr;align-items:stretch}
+  .formcard{padding:34px}
+}
+@media (max-width:380px){
+  .phone{width:270px}
+  .wrap{padding:0 16px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true">م</span><span><span class="ar">ميزان</span><span class="en">Mizan</span></span></a>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="#join"><span class="ar">انضم</span><span class="en">Join</span></a>
+      <button class="lang-btn" id="langToggle" type="button" aria-label="Switch to English">English</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span><span class="ar">قريباً على iPhone — النسخة التجريبية مفتوحة</span><span class="en">Coming soon to iPhone — TestFlight beta open</span></span>
+        <h1 class="ar">احسب سعراتك وبروتينك في ثانيتين — بالعربي، وبسكانر باركود مجاني.</h1>
+        <h1 class="en">Track your calories and protein in 2 taps — built for Saudi food, with a free barcode scanner.</h1>
+        <p class="sub ar">أول تطبيق iPhone سريع لحساب السعرات للأكل السعودي والخليجي، بسعرات موثّقة ومصدر واضح لكل وجبة — بدون إعلانات، وبدون اشتراك عشان تمسح باركود.</p>
+        <p class="sub en">A fast, Arabic-first iPhone calorie tracker with verified Saudi &amp; Gulf dishes and restaurant macros. No ads, no forced account, and no paywall just to scan a barcode.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#join"><span class="ar">سجّل في قائمة الانتظار</span><span class="en">Join the waitlist</span></a>
+          <a class="btn btn-ghost" href="#founder"><span class="ar">احجز عضوية المؤسسين</span><span class="en">Reserve Founding Member</span></a>
+        </div>
+        <div class="trust">
+          <span class="ar">عربي ١٠٠٪</span><span class="en">100% Arabic</span>
+          <span class="ar">بدون إعلانات</span><span class="en">No ads</span>
+          <span class="ar">iCloud خاص</span><span class="en">Private iCloud</span>
+        </div>
+      </div>
+      <div class="hero-phone" id="heroPhone"></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="ar">ليش ميزان مختلف؟</span><span class="en">Why Mizan is different</span></div>
+        <h2 class="ar">مصمم للأكل اللي نأكله فعلاً</h2>
+        <h2 class="en">Designed for the food we actually eat</h2>
+      </div>
+      <div class="benefits">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M14 8v8M17 8v8"/></svg></div>
+          <h3 class="ar">سكانر باركود مجاني للأبد</h3>
+          <h3 class="en">Free barcode scanner, forever</h3>
+          <p class="ar">امسح منتجات السوبرماركت السعودية فوراً بدون اشتراك.</p>
+          <p class="en">Scan local supermarket products instantly without a subscription.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3 class="ar">أكلنا ومطاعمنا بدقة حقيقية</h3>
+          <h3 class="en">Verified Saudi &amp; Gulf foods</h3>
+          <p class="ar">كبسة، مندي، البيك، الطازج، ماما نورة — كل وجبة بمصدرها ووزنها الحقيقي، مو أرقام عشوائية.</p>
+          <p class="en">Kabsa, Al Baik, Al Tazaj, Mama Noura — real portions with visible sources, not made-up numbers.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+          <h3 class="ar">تسجيل بضغطتين وبدون إزعاج</h3>
+          <h3 class="en">2-tap speed, zero bloat</h3>
+          <p class="ar">واجهة عربية ١٠٠٪، نسخ وجبات أمس بضغطة، بدون إعلانات، وبياناتك محفوظة في iCloud الخاص فيك.</p>
+          <p class="en">Full RTL Arabic + English, one-tap "copy yesterday", no ads, and private iCloud sync.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screens" id="screens">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="ar">نظرة داخل التطبيق</span><span class="en">Inside the app</span></div>
+        <h2 class="ar">ثلاث شاشات، وكل شي واضح</h2>
+        <h2 class="en">Three screens, everything clear</h2>
+        <p class="ar">تصاميم أولية للنسخة التجريبية.</p>
+        <p class="en">Preview designs for the beta.</p>
+      </div>
+      <div class="phones">
+        <div class="phone-item">
+          <div class="phone" data-mock="scanner"></div>
+          <div class="caption">
+            <h3 class="ar">١. سكانر باركود مجاني</h3><h3 class="en">1. Free barcode scanner</h3>
+            <p class="ar">امسح وخذ البروتين والسعرات فوراً.</p><p class="en">Scan and get protein and calories instantly.</p>
+          </div>
+        </div>
+        <div class="phone-item">
+          <div class="phone" data-mock="search"></div>
+          <div class="caption">
+            <h3 class="ar">٢. بحث موثّق للأكل السعودي والخليجي</h3><h3 class="en">2. Verified Saudi &amp; Gulf food search</h3>
+            <p class="ar">حصص حقيقية، ماكروز، ومصدر واضح.</p><p class="en">Real portions, macros, and a visible source.</p>
+          </div>
+        </div>
+        <div class="phone-item">
+          <div class="phone" data-mock="dash"></div>
+          <div class="caption">
+            <h3 class="ar">٣. لوحة الماكروز بضغطتين</h3><h3 class="en">3. 2-tap daily macro dashboard</h3>
+            <p class="ar">حلقات السعرات والبروتين، ونسخ أمس بضغطة.</p><p class="en">Calorie and protein rings, plus one-tap copy yesterday.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="ar">كن من الأوائل</span><span class="en">Be among the first</span></div>
+        <h2 class="ar">انضم لقائمة الانتظار</h2>
+        <h2 class="en">Join the waitlist</h2>
+        <p class="ar">سجّل مجاناً للنسخة التجريبية، أو احجز سعر المؤسسين.</p>
+        <p class="en">Sign up free for the TestFlight beta, or lock in founding pricing.</p>
+      </div>
+
+      <div class="forms">
+        <!-- Free waitlist -->
+        <div class="formcard" id="waitlist">
+          <span class="badge badge-mint" style="align-self:flex-start"><span class="ar">مجاني</span><span class="en">Free</span></span>
+          <h3 class="ar">قائمة انتظار TestFlight</h3>
+          <h3 class="en">TestFlight Waitlist</h3>
+          <p class="desc ar">كن من أول من يجرب ميزان على iPhone قبل الإطلاق.</p>
+          <p class="desc en">Be among the first to try Mizan on iPhone before launch.</p>
+          <div class="counter"><b id="waitCount">0</b><span class="ar">تسجيل في هذا المتصفح</span><span class="en">sign-ups on this browser</span></div>
+
+          <form id="waitForm" novalidate>
+            <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <label for="wName"><span class="ar">الاسم</span><span class="en">Name</span> <span class="opt ar">(اختياري)</span><span class="opt en">(optional)</span></label>
+            <input id="wName" name="name" type="text" autocomplete="name" data-ph-ar="اسمك" data-ph-en="Your name">
+            <label for="wContact"><span class="ar">الإيميل أو رقم الواتساب</span><span class="en">Email or WhatsApp number</span></label>
+            <input id="wContact" name="contact" type="text" inputmode="email" autocomplete="email" dir="auto" data-ph-ar="name@example.com أو 05xxxxxxxx" data-ph-en="name@example.com or 05xxxxxxxx" required>
+            <label for="wLang"><span class="ar">اللغة المفضلة</span><span class="en">Preferred language</span></label>
+            <select id="wLang" name="language">
+              <option value="ar">العربية</option>
+              <option value="en">English</option>
+            </select>
+            <div class="err" id="wErr" role="alert"></div>
+            <button class="btn btn-primary btn-block" type="submit"><span class="ar">سجّل في قائمة الانتظار للنسخة التجريبية (TestFlight)</span><span class="en">Join the free TestFlight waitlist</span></button>
+            <p class="fine ar">بدون رسوم. نستخدم بياناتك فقط لإرسال دعوة النسخة التجريبية.</p>
+            <p class="fine en">No cost. We only use your details to send your beta invite.</p>
+          </form>
+
+          <div class="confirm" id="wConfirm" role="status" aria-live="polite">
+            <div class="check">✓</div>
+            <h4 class="ar">تم تسجيلك في قائمة الانتظار! 🎉</h4>
+            <h4 class="en">You're on the waitlist! 🎉</h4>
+            <p class="ar">شكراً لك. بنرسل لك دعوة TestFlight أول ما تفتح النسخة التجريبية.</p>
+            <p class="en">Thank you. We'll send your TestFlight invite as soon as the beta opens.</p>
+            <a class="btn btn-dark wa-btn" href="#" target="_blank" rel="noopener" style="display:none"><span class="ar">أكّد تسجيلك عبر واتساب</span><span class="en">Confirm on WhatsApp</span></a>
+          </div>
+        </div>
+
+        <!-- Founding member -->
+        <div class="formcard founder" id="founder">
+          <span class="badge badge-dark" style="align-self:flex-start"><span class="ar">أول ١٠٠ مؤسس فقط</span><span class="en">First 100 founders only</span></span>
+          <h3 class="ar">عضوية المؤسسين</h3>
+          <h3 class="en">Founding Member Reservation</h3>
+          <div class="price"><b><span class="ar">٧٩ ريال</span><span class="en">SAR 79</span></b><span><span class="ar">/سنة</span><span class="en">/year</span></span> <s><span class="ar">١٨٥ ريال/سنة</span><span class="en">SAR 185/year</span></s></div>
+          <p class="desc ar">احجز بـ <b>١٠ ريال مستردة بالكامل</b> واضمن اشتراك <b>٧٩ ريال/سنة</b> عند الإطلاق (بدل ١٨٥ ريال في التطبيقات الثانية). الحجز لأول ١٠٠ مؤسس فقط.</p>
+          <p class="desc en">Reserve for <b>SAR 10, 100% refundable</b>, and lock in <b>SAR 79/year</b> at launch (instead of SAR 185/year elsewhere). Limited to the first 100 founders.</p>
+          <ul class="perks">
+            <li class="ar">سعر ٧٩ ريال/سنة مثبّت لك</li><li class="en">SAR 79/year price locked for you</li>
+            <li class="ar">١٠ ريال مستردة بالكامل في أي وقت</li><li class="en">SAR 10 is 100% refundable anytime</li>
+            <li class="ar">رابط الدفع (مدى / Apple Pay / STC Pay) يوصلك على واتساب</li><li class="en">Payment link (Mada / Apple Pay / STC Pay) is sent to you on WhatsApp</li>
+          </ul>
+          <div class="counter"><b id="foundCount">0</b><span class="ar">/ ١٠٠ حجز مؤسس (في هذا المتصفح)</span><span class="en">/ 100 founding spots (on this browser)</span></div>
+
+          <form id="foundForm" novalidate>
+            <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <label for="fName"><span class="ar">الاسم</span><span class="en">Name</span></label>
+            <input id="fName" name="name" type="text" autocomplete="name" data-ph-ar="اسمك الكامل" data-ph-en="Your full name" required>
+            <label for="fContact"><span class="ar">رقم الواتساب أو الإيميل</span><span class="en">WhatsApp number or email</span></label>
+            <input id="fContact" name="contact" type="text" inputmode="email" autocomplete="tel" dir="auto" data-ph-ar="05xxxxxxxx أو name@example.com" data-ph-en="05xxxxxxxx or name@example.com" required>
+            <div class="err" id="fErr" role="alert"></div>
+            <button class="btn btn-block" style="background:#fff;color:#065f46" type="submit"><span class="ar">احجز عرض المؤسسين بـ ١٠ ريال (مستردة بالكامل)</span><span class="en">Reserve Founding Member — SAR 10 (100% refundable)</span></button>
+            <p class="fine ar">لا نطلب أي بيانات بطاقة في هذه الصفحة.</p>
+            <p class="fine en">We never ask for card details on this page.</p>
+          </form>
+
+          <div class="confirm" id="fConfirm" role="status" aria-live="polite">
+            <div class="check">✓</div>
+            <h4 class="ar">تم استلام طلب حجزك كمؤسس ✅</h4>
+            <h4 class="en">Your founding reservation request is in ✅</h4>
+            <p class="ar">بنرسل لك رابط دفع الـ ١٠ ريال (مدى / Apple Pay / STC Pay) على واتساب أو الإيميل. المبلغ مسترد بالكامل، وسعرك ٧٩ ريال/سنة مثبّت لك.</p>
+            <p class="en">We'll send the SAR 10 payment link (Mada / Apple Pay / STC Pay) to your WhatsApp or email. It's 100% refundable, and your SAR 79/year price is locked in.</p>
+            <a class="btn btn-dark wa-btn" href="#" target="_blank" rel="noopener" style="display:none"><span class="ar">أكمل الحجز عبر واتساب</span><span class="en">Complete on WhatsApp</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:var(--surface);border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head"><h2 class="ar">أسئلة شائعة</h2><h2 class="en">FAQ</h2></div>
+      <div class="faq">
+        <details><summary class="ar">هل سكانر الباركود مجاني فعلاً؟</summary><summary class="en">Is the barcode scanner really free?</summary><p class="ar">نعم، سكانر الباركود مجاني للأبد وبدون اشتراك.</p><p class="en">Yes — the barcode scanner is free forever, with no subscription.</p></details>
+        <details><summary class="ar">هل يتم خصم ١٠ ريال الآن؟</summary><summary class="en">Am I charged SAR 10 now?</summary><p class="ar">لا. هذه الصفحة تسجّل رغبتك بالحجز فقط، ولا تجمع أي بيانات بطاقة. رابط الدفع يوصلك لاحقاً على واتساب أو الإيميل.</p><p class="en">No. This page only records your reservation intent and never collects card details. The payment link is sent later on WhatsApp or email.</p></details>
+        <details><summary class="ar">وين تنحفظ بياناتي؟</summary><summary class="en">Where is my data stored?</summary><p class="ar">التطبيق يعتمد على iCloud الخاص فيك، وبدون إعلانات أو حساب إجباري.</p><p class="en">The app uses your private iCloud, with no ads and no forced account.</p></details>
+        <details><summary class="ar">متى يطلع التطبيق؟</summary><summary class="en">When does the app launch?</summary><p class="ar">نبدأ بالنسخة التجريبية على TestFlight، والمسجلين في القائمة هم أول من يحصل على الدعوة.</p><p class="en">We start with a TestFlight beta, and waitlist members get the invite first.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true">م</span><span><span class="ar">ميزان</span><span class="en">Mizan</span></span></div>
+    <div class="ar">© ٢٠٢٦ ميزان — تطبيق حساب السعرات للأكل السعودي والخليجي.</div>
+    <div class="en">© 2026 Mizan — the calorie tracker for Saudi &amp; Gulf food.</div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   MIZAN_CONFIG — lead capture settings
+   formEndpoint:   URL that accepts a JSON POST (e.g. Formspree,
+                   a Google Apps Script web app). Leave "" to only
+                   save submissions in the visitor's browser.
+   whatsappNumber: your WhatsApp number in international format,
+                   digits only (e.g. "9665XXXXXXXX"). Leave "" to
+                   hide the WhatsApp confirmation button.
+   ============================================================ */
+const MIZAN_CONFIG = {
+  formEndpoint: "",
+  whatsappNumber: ""
+};
+
+(function(){
+  const html = document.documentElement;
+  const STORE_KEY = "mizan_leads_v1";
+
+  /* ---------- iPhone mockups (bilingual markup) ---------- */
+  const t = (ar,en) => '<span class="ar">'+ar+'</span><span class="en">'+en+'</span>';
+  const status = '<div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>';
+  const mocks = {
+    scanner: status + '<div class="app">' +
+      '<div class="apptitle"><span>'+t('مسح الباركود','Scan Barcode')+'</span><span class="badge badge-green">'+t('مجاني للأبد','Free Forever')+'</span></div>' +
+      '<div class="camera"><div class="yog"><div class="lid"></div><b>'+t('المراعي','Almarai')+'</b><small>'+t('زبادي يوناني','Greek Yoghurt')+'</small><div class="barcode"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="scanframe"><span></span></div><div class="laser"></div></div>' +
+      '<div class="result"><div class="top"><div><div class="name">'+t('المراعي زبادي يوناني','Almarai Greek Yoghurt')+'</div><div class="meta">'+t('١٥٠ جم • حصة واحدة','150 g • 1 serving')+'</div></div><span class="badge badge-mint">'+t('✓ تم المسح','✓ Scanned')+'</span></div>' +
+      '<div class="macros"><div><b>'+t('١٥','15')+'</b><small>'+t('بروتين','Protein')+'</small></div><div><b>'+t('١٣٠','130')+'</b><small>'+t('سعرة','kcal')+'</small></div><div><b>'+t('٦','6')+'</b><small>'+t('كارب','Carbs')+'</small></div><div><b>'+t('٥','5')+'</b><small>'+t('دهون','Fat')+'</small></div></div></div>' +
+      '<div class="addbtn">'+t('+ أضف للغداء','+ Add to lunch')+'</div></div>',
+    search: status + '<div class="app">' +
+      '<div class="apptitle"><span>'+t('بحث عن طعام','Food Search')+'</span><span class="badge badge-mint">'+t('موثّق','Verified')+'</span></div>' +
+      '<div class="searchbox">⌕ <span>'+t('كبسة، البيك، الطازج…','Kabsa, Al Baik, Al Tazaj…')+'</span></div>' +
+      '<div class="chips"><span class="chip on">'+t('الكل','All')+'</span><span class="chip">'+t('أكل سعودي','Saudi')+'</span><span class="chip">'+t('مطاعم','Restaurants')+'</span><span class="chip">'+t('خليجي','Gulf')+'</span></div>' +
+      food('كبسة دجاج','Chicken Kabsa','طبق (٣٥٠ جم)','1 plate (350 g)','٥٢٠','520','٣٨','38','وصفة موزونة','Weighed recipe') +
+      food('البيك — مسحب دجاج','Al Baik — Chicken Nuggets','١٠ قطع','10 pieces','٤٨٠','480','٣٢','32','معلومات المطعم الغذائية','Restaurant nutrition info') +
+      food('الطازج — دجاج مشوي','Al Tazaj — Grilled Chicken','نصف دجاجة','Half chicken','٤٣٠','430','٥٨','58','معلومات المطعم الغذائية','Restaurant nutrition info') +
+      food('ماما نورة — فطيرة جبن','Mama Noura — Cheese Fateera','فطيرة واحدة','1 fateera','٤٦٠','460','١٨','18','محسوبة من المكونات','Calculated from ingredients') +
+      '</div>',
+    dash: status + '<div class="app">' +
+      '<div class="apptitle"><span>'+t('اليوم','Today')+'</span><span class="badge badge-dark">'+t('بدون إعلانات • iCloud خاص','No Ads • Private iCloud')+'</span></div>' +
+      '<div class="rings"><div class="ringwrap"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e2e8f0" stroke-width="9"/><circle cx="60" cy="60" r="52" fill="none" stroke="#059669" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="98"/><circle cx="60" cy="60" r="40" fill="none" stroke="#e2e8f0" stroke-width="9"/><circle cx="60" cy="60" r="40" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="70"/></svg><div class="ringcenter"><b>'+t('١٬٤٢٠','1,420')+'</b><small>'+t('سعرة متبقية','kcal left')+'</small></div></div>' +
+      '<div class="legend"><div><i style="background:#059669"></i>'+t('السعرات','Calories')+'<b>'+t('٧٠٪','70%')+'</b></div><div><i style="background:#34d399"></i>'+t('البروتين','Protein')+'<b>'+t('١١٨ جم','118 g')+'</b></div><div><i style="background:#cbd5e1"></i>'+t('الهدف','Goal')+'<b>'+t('١٦٠ جم','160 g')+'</b></div></div></div>' +
+      '<div class="copybtn">⧉ '+t('نسخ وجبات أمس','Copy Yesterday')+'</div>' +
+      meal('🍳','الفطور','Breakfast','بيض وشوفان','Eggs &amp; oats','٤١٠','410') +
+      meal('🍗','الغداء','Lunch','كبسة دجاج','Chicken kabsa','٥٢٠','520') +
+      meal('🥤','سناك','Snack','زبادي يوناني','Greek yoghurt','١٣٠','130') +
+      '<div class="tabbar"><span class="on">'+t('اليوم','Today')+'</span><span>'+t('بحث','Search')+'</span><span style="color:#059669;font-size:16px;line-height:1">⊕</span><span>'+t('التقدم','Progress')+'</span><span>'+t('حسابي','Me')+'</span></div>' +
+      '</div>'
+  };
+  function food(ar,en,par,pen,kar,ken,par2,pen2,sar,sen){
+    return '<div class="food"><div class="row1"><span class="fname">'+t(ar,en)+'</span><span class="verified">✓ '+t('موثّق','Verified Source')+'</span></div>' +
+      '<div class="portion">'+t(par,pen)+'</div><div class="mrow"><span><b>'+t(kar,ken)+'</b> '+t('سعرة','kcal')+'</span><span><b>'+t(par2,pen2)+'</b> '+t('جم بروتين','g protein')+'</span></div>' +
+      '<div class="src">'+t('المصدر: ','Source: ')+t(sar,sen)+'</div></div>';
+  }
+  function meal(emoji,ar,en,dar,den,kar,ken){
+    return '<div class="meal"><div><b>'+emoji+' '+t(ar,en)+'</b><small>'+t(dar,den)+'</small></div><span class="kc">'+t(kar,ken)+' '+t('سعرة','kcal')+'</span></div>';
+  }
+  document.querySelectorAll('[data-mock]').forEach(el => {
+    el.innerHTML = '<div class="island"></div><div class="screen">' + mocks[el.dataset.mock] + '</div>';
+  });
+  document.getElementById('heroPhone').innerHTML = '<div class="phone"><div class="island"></div><div class="screen">' + mocks.dash + '</div></div>';
+
+  /* ---------- Language toggle ---------- */
+  const toggle = document.getElementById('langToggle');
+  function setLang(lang){
+    const en = lang === 'en';
+    html.lang = en ? 'en' : 'ar';
+    html.dir = en ? 'ltr' : 'rtl';
+    toggle.textContent = en ? 'العربية' : 'English';
+    toggle.setAttribute('aria-label', en ? 'التبديل إلى العربية' : 'Switch to English');
+    document.title = en ? 'Mizan — Calorie tracker for Saudi food' : 'ميزان — تطبيق حساب السعرات للأكل السعودي';
+    document.querySelectorAll('[data-ph-ar]').forEach(i => i.placeholder = en ? i.dataset.phEn : i.dataset.phAr);
+    const sel = document.getElementById('wLang'); if (sel && !sel.dataset.touched) sel.value = en ? 'en' : 'ar';
+    try { localStorage.setItem('mizan_lang', lang); } catch(e){}
+  }
+  let saved = null; try { saved = localStorage.getItem('mizan_lang'); } catch(e){}
+  setLang(saved === 'en' ? 'en' : 'ar');
+  document.getElementById('wLang').addEventListener('change', function(){ this.dataset.touched = '1'; });
+  toggle.addEventListener('click', () => setLang(html.lang === 'en' ? 'ar' : 'en'));
+  const isEn = () => html.lang === 'en';
+
+  /* ---------- Storage ---------- */
+  function load(){ try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch(e){ return []; } }
+  function save(list){ try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); } catch(e){} }
+  function refreshCounts(){
+    const list = load();
+    document.getElementById('waitCount').textContent = list.filter(x => x.type === 'waitlist').length;
+    document.getElementById('foundCount').textContent = list.filter(x => x.type === 'founder').length;
+  }
+  refreshCounts();
+
+  /* ---------- Validation ---------- */
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const normalizeDigits = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  function validContact(v){
+    v = normalizeDigits(v.trim());
+    if (v.includes('@')) return emailRe.test(v);
+    const digits = v.replace(/[\s\-()+ ]/g,'');
+    return /^\d{9,15}$/.test(digits);
+  }
+  const MSG = {
+    contact: ['اكتب إيميل صحيح أو رقم واتساب صحيح.','Please enter a valid email or WhatsApp number.'],
+    name: ['اكتب اسمك من فضلك.','Please enter your name.']
+  };
+
+  /* ---------- WhatsApp button ---------- */
+  function waLink(type, data){
+    const num = String(MIZAN_CONFIG.whatsappNumber || '').replace(/\D/g,'');
+    if (!num) return null;
+    const en = isEn();
+    let msg;
+    if (type === 'founder') msg = en
+      ? 'Hi, I reserved a Founding Member spot for Mizan (SAR 10, refundable). Name: ' + data.name + ' — Contact: ' + data.contact
+      : 'مرحباً، حجزت عضوية المؤسسين في ميزان (١٠ ريال مستردة). الاسم: ' + data.name + ' — التواصل: ' + data.contact;
+    else msg = en
+      ? 'Hi, I joined the Mizan TestFlight waitlist.' + (data.name ? ' Name: ' + data.name : '') + ' — Contact: ' + data.contact
+      : 'مرحباً، سجّلت في قائمة انتظار ميزان (TestFlight).' + (data.name ? ' الاسم: ' + data.name : '') + ' — التواصل: ' + data.contact;
+    return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+  }
+
+  async function send(entry){
+    if (!MIZAN_CONFIG.formEndpoint) return;
+    try {
+      await fetch(MIZAN_CONFIG.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(entry)
+      });
+    } catch (e) { /* keep local copy; never block the confirmation */ }
+  }
+
+  function handle(formId, errId, confirmId, type, requireName){
+    const form = document.getElementById(formId);
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      if (form.website && form.website.value) return; // spam bot
+      const err = document.getElementById(errId);
+      const name = form.name.value.trim();
+      const contactEl = form.contact;
+      const contact = normalizeDigits(contactEl.value.trim());
+      contactEl.classList.remove('invalid'); form.name.classList.remove('invalid');
+      err.textContent = '';
+      if (requireName && !name) { err.textContent = MSG.name[isEn()?1:0]; form.name.classList.add('invalid'); form.name.focus(); return; }
+      if (!validContact(contact)) { err.textContent = MSG.contact[isEn()?1:0]; contactEl.classList.add('invalid'); contactEl.focus(); return; }
+      const entry = {
+        type, name, contact,
+        language: form.language ? form.language.value : html.lang,
+        pageLanguage: html.lang,
+        source: 'mizan-waitlist-pages',
+        submittedAt: new Date().toISOString()
+      };
+      const list = load(); list.push(entry); save(list);
+      refreshCounts();
+      send(entry);
+      const confirm = document.getElementById(confirmId);
+      const wa = confirm.querySelector('.wa-btn');
+      const link = waLink(type, entry);
+      if (link) { wa.href = link; wa.style.display = 'inline-flex'; } else { wa.style.display = 'none'; }
+      form.style.display = 'none';
+      confirm.classList.add('show');
+      confirm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+  handle('waitForm','wErr','wConfirm','waitlist',false);
+  handle('foundForm','fErr','fConfirm','founder',true);
+})();
+</script>
+</body>
+</html>
