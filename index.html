@@ -154,35 +154,38 @@ section{padding:64px 0}
 .tabbar{margin-top:auto;display:flex;justify-content:space-around;background:#fff;border:1px solid var(--line);border-radius:16px;padding:7px 4px;font-size:10px;font-weight:700;color:var(--slate-600)}
 .tabbar .on{color:var(--emerald-dark)}
 
-/* Pricing / forms */
-.forms{display:grid;gap:20px}
+/* Waitlist form */
+.forms{max-width:720px;margin:0 auto}
 .formcard{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.formcard.founder{background:linear-gradient(160deg,#064e3b,#065f46 60%,#047857);color:#fff;border-color:transparent}
 .formcard h3{margin:10px 0 6px;font-size:24px;font-weight:800}
 .formcard .desc{margin:0 0 18px;color:var(--slate-600)}
-.formcard.founder .desc{color:#d1fae5}
-.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
-.price b{font-size:40px;line-height:1;font-weight:800}
-.price s{color:#a7f3d0;font-weight:600}
-.perks{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:7px;font-weight:600;font-size:15px}
-.perks li::before{content:"✓";font-weight:800;margin-inline-end:8px;color:var(--emerald)}
-.founder .perks li::before{color:#6ee7b7}
+.q{border:0;padding:0;margin:18px 0 0;min-width:0}
+.q legend{font-weight:800;font-size:16.5px;color:var(--slate-900);padding:0;margin-bottom:10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.qnum{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--emerald-deep);font-size:13px;font-weight:800;flex:none}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pillopt{position:relative;display:inline-flex}
+.pillopt input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.pillopt > span{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px;cursor:pointer;min-height:44px;transition:background .12s ease,border-color .12s ease,color .12s ease;user-select:none;-webkit-tap-highlight-color:transparent}
+.pillopt > span:hover{border-color:var(--emerald)}
+.pillopt input:checked + span{background:var(--emerald);border-color:var(--emerald);color:#fff;box-shadow:0 6px 16px -8px rgba(5,150,105,.8)}
+.pillopt input:checked + span::before{content:"✓";font-weight:800}
+.pillopt input:focus-visible + span{outline:3px solid #6ee7b7;outline-offset:2px}
+.q.invalid .pillopt > span{border-color:#fca5a5}
+.contact-block{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.contact-block h4{margin:0 0 4px;font-size:17px;font-weight:800}
 label{display:block;font-weight:700;font-size:14.5px;margin:12px 0 6px;color:var(--slate-900)}
-.founder label{color:#fff}
 .opt{font-weight:500;color:var(--slate-500)}
-.founder .opt{color:#a7f3d0}
-input,select{width:100%;font:inherit;font-size:16px;color:#0f172a;background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;padding:13px 14px;min-height:50px;-webkit-appearance:none;appearance:none}
+input[type=text],select{width:100%;font:inherit;font-size:16px;color:#0f172a;background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;padding:13px 14px;min-height:50px;-webkit-appearance:none;appearance:none}
 input::placeholder{color:#64748b;opacity:1}
-input:focus,select:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 4px rgba(16,185,129,.2)}
+input[type=text]:focus,select:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 4px rgba(16,185,129,.2)}
 input.invalid{border-color:#dc2626}
+select{background-image:linear-gradient(45deg,transparent 50%,#475569 50%),linear-gradient(135deg,#475569 50%,transparent 50%);background-repeat:no-repeat;background-size:6px 6px,6px 6px;background-position:left 18px center,left 12px center;padding-left:32px}
+html[dir="ltr"] select{background-position:right 12px center,right 18px center;padding-left:14px;padding-right:32px}
 .err{color:#b91c1c;font-weight:700;font-size:13.5px;margin-top:6px;min-height:0}
-.founder .err{color:#fecaca}
-form .btn{margin-top:18px}
+form .btn{margin-top:20px}
 .fine{font-size:13px;color:var(--slate-600);margin:12px 0 0;text-align:center}
-.founder .fine{color:#d1fae5}
 .counter{display:flex;align-items:center;gap:10px;background:var(--mint-soft);border:1px solid #a7f3d0;color:var(--emerald-deep);border-radius:14px;padding:10px 14px;font-weight:700;font-size:14.5px;margin-bottom:6px}
 .counter b{font-size:20px}
-.founder .counter{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
 .confirm{display:none;border-radius:18px;padding:20px;background:#ecfdf5;border:2px solid #059669;color:#064e3b;margin-top:8px}
 .confirm.show{display:block}
 .confirm h4{margin:0 0 6px;font-size:20px;color:#064e3b;font-weight:800}
@@ -204,7 +207,6 @@ footer .brand{justify-content:center;font-size:18px;margin-bottom:8px}
   .hero-grid{grid-template-columns:1.15fr .85fr}
   .benefits{grid-template-columns:repeat(3,1fr)}
   .phones{grid-template-columns:repeat(3,1fr);gap:24px}
-  .forms{grid-template-columns:1fr 1fr;align-items:stretch}
   .formcard{padding:34px}
 }
 @media (max-width:380px){
@@ -235,8 +237,7 @@ footer .brand{justify-content:center;font-size:18px;margin-bottom:8px}
         <p class="sub ar">أول تطبيق iPhone سريع لحساب السعرات للأكل السعودي والخليجي، بسعرات موثّقة ومصدر واضح لكل وجبة — بدون إعلانات، وبدون اشتراك عشان تمسح باركود.</p>
         <p class="sub en">A fast, Arabic-first iPhone calorie tracker with verified Saudi &amp; Gulf dishes and restaurant macros. No ads, no forced account, and no paywall just to scan a barcode.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#join"><span class="ar">سجّل في قائمة الانتظار</span><span class="en">Join the waitlist</span></a>
-          <a class="btn btn-ghost" href="#founder"><span class="ar">احجز عضوية المؤسسين</span><span class="en">Reserve Founding Member</span></a>
+          <a class="btn btn-primary" href="#join"><span class="ar">انضم لقائمة الانتظار المجانية</span><span class="en">Join Free Waitlist</span></a>
         </div>
         <div class="trust">
           <span class="ar">عربي ١٠٠٪</span><span class="en">100% Arabic</span>
@@ -322,22 +323,52 @@ footer .brand{justify-content:center;font-size:18px;margin-bottom:8px}
         <div class="eyebrow"><span class="ar">كن من الأوائل</span><span class="en">Be among the first</span></div>
         <h2 class="ar">انضم لقائمة الانتظار</h2>
         <h2 class="en">Join the waitlist</h2>
-        <p class="ar">سجّل مجاناً للنسخة التجريبية، أو احجز سعر المؤسسين.</p>
-        <p class="en">Sign up free for the TestFlight beta, or lock in founding pricing.</p>
+        <p class="ar">سجّل مجاناً للنسخة التجريبية، وجاوب على ٣ أسئلة سريعة تساعدنا نبني التطبيق اللي تبيه.</p>
+        <p class="en">Sign up free for the TestFlight beta and answer 3 quick questions to help us build the app you want.</p>
       </div>
 
       <div class="forms">
-        <!-- Free waitlist -->
+        <!-- Free waitlist + qualification -->
         <div class="formcard" id="waitlist">
-          <span class="badge badge-mint" style="align-self:flex-start"><span class="ar">مجاني</span><span class="en">Free</span></span>
-          <h3 class="ar">قائمة انتظار TestFlight</h3>
-          <h3 class="en">TestFlight Waitlist</h3>
-          <p class="desc ar">كن من أول من يجرب ميزان على iPhone قبل الإطلاق.</p>
-          <p class="desc en">Be among the first to try Mizan on iPhone before launch.</p>
+          <span class="badge badge-mint" style="align-self:flex-start"><span class="ar">مجاني ١٠٠٪ • أقل من دقيقة</span><span class="en">100% free • under a minute</span></span>
+          <h3 class="ar">قائمة الانتظار المجانية + ٣ أسئلة سريعة</h3>
+          <h3 class="en">Free TestFlight Waitlist + 3 Quick Questions</h3>
+          <p class="desc ar">كن من أول من يجرب ميزان على iPhone قبل الإطلاق. اختر إجابة وحدة لكل سؤال.</p>
+          <p class="desc en">Be among the first to try Mizan on iPhone before launch. Pick one answer per question.</p>
           <div class="counter"><b id="waitCount">0</b><span class="ar">تسجيل في هذا المتصفح</span><span class="en">sign-ups on this browser</span></div>
 
           <form id="waitForm" novalidate>
             <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <fieldset class="q" id="q1" data-name="currentApp">
+            <legend><span class="qnum"><span class="ar">١</span><span class="en">1</span></span><span class="ar">أي تطبيق سعرات تستخدم حالياً؟</span><span class="en">Which calorie app do you use now?</span></legend>
+            <div class="pills">
+              <label class="pillopt"><input type="radio" name="currentApp" value="myfitnesspal"><span><span class="ar">MyFitnessPal</span><span class="en">MyFitnessPal</span></span></label>
+              <label class="pillopt"><input type="radio" name="currentApp" value="kilo"><span><span class="ar">كيلو (Kilo)</span><span class="en">Kilo</span></span></label>
+              <label class="pillopt"><input type="radio" name="currentApp" value="calo_meal_plan"><span><span class="ar">كالو أو اشتراك وجبات</span><span class="en">Calo / meal plan</span></span></label>
+              <label class="pillopt"><input type="radio" name="currentApp" value="none_gave_up"><span><span class="ar">ما أستخدم (وقفت)</span><span class="en">None (gave up)</span></span></label>
+              <label class="pillopt"><input type="radio" name="currentApp" value="other"><span><span class="ar">غير ذلك</span><span class="en">Other</span></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q" id="q2" data-name="topFeature">
+            <legend><span class="qnum"><span class="ar">٢</span><span class="en">2</span></span><span class="ar">وش أهم ميزة تهمك في التطبيق؟</span><span class="en">What matters most to you?</span></legend>
+            <div class="pills">
+              <label class="pillopt"><input type="radio" name="topFeature" value="free_barcode_scanner"><span><span class="ar">سكانر باركود مجاني</span><span class="en">Free barcode scanner</span></span></label>
+              <label class="pillopt"><input type="radio" name="topFeature" value="saudi_gulf_food_accuracy"><span><span class="ar">دقة سعرات الأكل والمطاعم السعودية</span><span class="en">Accurate Saudi &amp; Gulf food macros</span></span></label>
+              <label class="pillopt"><input type="radio" name="topFeature" value="fast_2tap_arabic_logging"><span><span class="ar">تسجيل عربي سريع بضغطتين</span><span class="en">Fast 2-tap Arabic logging</span></span></label>
+              <label class="pillopt"><input type="radio" name="topFeature" value="no_ads_private_icloud"><span><span class="ar">بدون إعلانات وخصوصية iCloud</span><span class="en">No ads &amp; private iCloud</span></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q" id="q3" data-name="willingnessToPay">
+            <legend><span class="qnum"><span class="ar">٣</span><span class="en">3</span></span><span class="ar">لو التطبيق ضبط لك كل هذا، هل بتدفع ٧٩ ريال بالسنة؟</span><span class="en">If it nails all of this, would you pay SAR 79/year?</span></legend>
+            <div class="pills">
+              <label class="pillopt"><input type="radio" name="willingnessToPay" value="yes_definitely"><span><span class="ar">نعم أكيد</span><span class="en">Yes, definitely</span></span></label>
+              <label class="pillopt"><input type="radio" name="willingnessToPay" value="maybe_after_free_trial"><span><span class="ar">ممكن بعد تجربة مجانية</span><span class="en">Maybe after a free trial</span></span></label>
+              <label class="pillopt"><input type="radio" name="willingnessToPay" value="free_only"><span><span class="ar">مجاني فقط</span><span class="en">Free only</span></span></label>
+            </div>
+          </fieldset>
+
+            <div class="contact-block">
+            <h4><span class="ar">وين نرسل لك دعوة TestFlight؟</span><span class="en">Where should we send your TestFlight invite?</span></h4>
             <label for="wName"><span class="ar">الاسم</span><span class="en">Name</span> <span class="opt ar">(اختياري)</span><span class="opt en">(optional)</span></label>
             <input id="wName" name="name" type="text" autocomplete="name" data-ph-ar="اسمك" data-ph-en="Your name">
             <label for="wContact"><span class="ar">الإيميل أو رقم الواتساب</span><span class="en">Email or WhatsApp number</span></label>
@@ -347,56 +378,20 @@ footer .brand{justify-content:center;font-size:18px;margin-bottom:8px}
               <option value="ar">العربية</option>
               <option value="en">English</option>
             </select>
+            </div>
             <div class="err" id="wErr" role="alert"></div>
-            <button class="btn btn-primary btn-block" type="submit"><span class="ar">سجّل في قائمة الانتظار للنسخة التجريبية (TestFlight)</span><span class="en">Join the free TestFlight waitlist</span></button>
-            <p class="fine ar">بدون رسوم. نستخدم بياناتك فقط لإرسال دعوة النسخة التجريبية.</p>
-            <p class="fine en">No cost. We only use your details to send your beta invite.</p>
+            <button class="btn btn-primary btn-block" type="submit"><span class="ar">انضم لقائمة الانتظار المجانية</span><span class="en">Join Free Waitlist</span></button>
+            <p class="fine ar">مجاني وبدون أي دفع. نستخدم بياناتك فقط لإرسال دعوة النسخة التجريبية.</p>
+            <p class="fine en">Free, with no payment. We only use your details to send your beta invite.</p>
           </form>
 
           <div class="confirm" id="wConfirm" role="status" aria-live="polite">
             <div class="check">✓</div>
             <h4 class="ar">تم تسجيلك في قائمة الانتظار! 🎉</h4>
             <h4 class="en">You're on the waitlist! 🎉</h4>
-            <p class="ar">شكراً لك. بنرسل لك دعوة TestFlight أول ما تفتح النسخة التجريبية.</p>
-            <p class="en">Thank you. We'll send your TestFlight invite as soon as the beta opens.</p>
+            <p class="ar">شكراً لك على إجاباتك. بنرسل لك دعوة TestFlight أول ما تفتح النسخة التجريبية.</p>
+            <p class="en">Thank you for your answers. We'll send your TestFlight invite as soon as the beta opens.</p>
             <a class="btn btn-dark wa-btn" href="#" target="_blank" rel="noopener" style="display:none"><span class="ar">أكّد تسجيلك عبر واتساب</span><span class="en">Confirm on WhatsApp</span></a>
-          </div>
-        </div>
-
-        <!-- Founding member -->
-        <div class="formcard founder" id="founder">
-          <span class="badge badge-dark" style="align-self:flex-start"><span class="ar">أول ١٠٠ مؤسس فقط</span><span class="en">First 100 founders only</span></span>
-          <h3 class="ar">عضوية المؤسسين</h3>
-          <h3 class="en">Founding Member Reservation</h3>
-          <div class="price"><b><span class="ar">٧٩ ريال</span><span class="en">SAR 79</span></b><span><span class="ar">/سنة</span><span class="en">/year</span></span> <s><span class="ar">١٨٥ ريال/سنة</span><span class="en">SAR 185/year</span></s></div>
-          <p class="desc ar">احجز بـ <b>١٠ ريال مستردة بالكامل</b> واضمن اشتراك <b>٧٩ ريال/سنة</b> عند الإطلاق (بدل ١٨٥ ريال في التطبيقات الثانية). الحجز لأول ١٠٠ مؤسس فقط.</p>
-          <p class="desc en">Reserve for <b>SAR 10, 100% refundable</b>, and lock in <b>SAR 79/year</b> at launch (instead of SAR 185/year elsewhere). Limited to the first 100 founders.</p>
-          <ul class="perks">
-            <li class="ar">سعر ٧٩ ريال/سنة مثبّت لك</li><li class="en">SAR 79/year price locked for you</li>
-            <li class="ar">١٠ ريال مستردة بالكامل في أي وقت</li><li class="en">SAR 10 is 100% refundable anytime</li>
-            <li class="ar">رابط الدفع (مدى / Apple Pay / STC Pay) يوصلك على واتساب</li><li class="en">Payment link (Mada / Apple Pay / STC Pay) is sent to you on WhatsApp</li>
-          </ul>
-          <div class="counter"><b id="foundCount">0</b><span class="ar">/ ١٠٠ حجز مؤسس (في هذا المتصفح)</span><span class="en">/ 100 founding spots (on this browser)</span></div>
-
-          <form id="foundForm" novalidate>
-            <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-            <label for="fName"><span class="ar">الاسم</span><span class="en">Name</span></label>
-            <input id="fName" name="name" type="text" autocomplete="name" data-ph-ar="اسمك الكامل" data-ph-en="Your full name" required>
-            <label for="fContact"><span class="ar">رقم الواتساب أو الإيميل</span><span class="en">WhatsApp number or email</span></label>
-            <input id="fContact" name="contact" type="text" inputmode="email" autocomplete="tel" dir="auto" data-ph-ar="05xxxxxxxx أو name@example.com" data-ph-en="05xxxxxxxx or name@example.com" required>
-            <div class="err" id="fErr" role="alert"></div>
-            <button class="btn btn-block" style="background:#fff;color:#065f46" type="submit"><span class="ar">احجز عرض المؤسسين بـ ١٠ ريال (مستردة بالكامل)</span><span class="en">Reserve Founding Member — SAR 10 (100% refundable)</span></button>
-            <p class="fine ar">لا نطلب أي بيانات بطاقة في هذه الصفحة.</p>
-            <p class="fine en">We never ask for card details on this page.</p>
-          </form>
-
-          <div class="confirm" id="fConfirm" role="status" aria-live="polite">
-            <div class="check">✓</div>
-            <h4 class="ar">تم استلام طلب حجزك كمؤسس ✅</h4>
-            <h4 class="en">Your founding reservation request is in ✅</h4>
-            <p class="ar">بنرسل لك رابط دفع الـ ١٠ ريال (مدى / Apple Pay / STC Pay) على واتساب أو الإيميل. المبلغ مسترد بالكامل، وسعرك ٧٩ ريال/سنة مثبّت لك.</p>
-            <p class="en">We'll send the SAR 10 payment link (Mada / Apple Pay / STC Pay) to your WhatsApp or email. It's 100% refundable, and your SAR 79/year price is locked in.</p>
-            <a class="btn btn-dark wa-btn" href="#" target="_blank" rel="noopener" style="display:none"><span class="ar">أكمل الحجز عبر واتساب</span><span class="en">Complete on WhatsApp</span></a>
           </div>
         </div>
       </div>
@@ -407,10 +402,10 @@ footer .brand{justify-content:center;font-size:18px;margin-bottom:8px}
     <div class="wrap">
       <div class="section-head"><h2 class="ar">أسئلة شائعة</h2><h2 class="en">FAQ</h2></div>
       <div class="faq">
-        <details><summary class="ar">هل سكانر الباركود مجاني فعلاً؟</summary><summary class="en">Is the barcode scanner really free?</summary><p class="ar">نعم، سكانر الباركود مجاني للأبد وبدون اشتراك.</p><p class="en">Yes — the barcode scanner is free forever, with no subscription.</p></details>
-        <details><summary class="ar">هل يتم خصم ١٠ ريال الآن؟</summary><summary class="en">Am I charged SAR 10 now?</summary><p class="ar">لا. هذه الصفحة تسجّل رغبتك بالحجز فقط، ولا تجمع أي بيانات بطاقة. رابط الدفع يوصلك لاحقاً على واتساب أو الإيميل.</p><p class="en">No. This page only records your reservation intent and never collects card details. The payment link is sent later on WhatsApp or email.</p></details>
-        <details><summary class="ar">وين تنحفظ بياناتي؟</summary><summary class="en">Where is my data stored?</summary><p class="ar">التطبيق يعتمد على iCloud الخاص فيك، وبدون إعلانات أو حساب إجباري.</p><p class="en">The app uses your private iCloud, with no ads and no forced account.</p></details>
-        <details><summary class="ar">متى يطلع التطبيق؟</summary><summary class="en">When does the app launch?</summary><p class="ar">نبدأ بالنسخة التجريبية على TestFlight، والمسجلين في القائمة هم أول من يحصل على الدعوة.</p><p class="en">We start with a TestFlight beta, and waitlist members get the invite first.</p></details>
+        <details><summary><span class="ar">هل سكانر الباركود مجاني فعلاً؟</span><span class="en">Is the barcode scanner really free?</span></summary><p class="ar">نعم، سكانر الباركود مجاني للأبد وبدون اشتراك.</p><p class="en">Yes — the barcode scanner is free forever, with no subscription.</p></details>
+        <details><summary><span class="ar">هل الانضمام لقائمة الانتظار مجاني؟</span><span class="en">Is joining the waitlist free?</span></summary><p class="ar">نعم، التسجيل مجاني بالكامل ولا نطلب أي بيانات دفع.</p><p class="en">Yes — signing up is completely free, and we never ask for payment details.</p></details>
+        <details><summary><span class="ar">وين تنحفظ بياناتي؟</span><span class="en">Where is my data stored?</span></summary><p class="ar">التطبيق يعتمد على iCloud الخاص فيك، وبدون إعلانات أو حساب إجباري.</p><p class="en">The app uses your private iCloud, with no ads and no forced account.</p></details>
+        <details><summary><span class="ar">متى يطلع التطبيق؟</span><span class="en">When does the app launch?</span></summary><p class="ar">نبدأ بالنسخة التجريبية على TestFlight، والمسجلين في القائمة هم أول من يحصل على الدعوة.</p><p class="en">We start with a TestFlight beta, and waitlist members get the invite first.</p></details>
       </div>
     </div>
   </section>
@@ -511,7 +506,6 @@ const MIZAN_CONFIG = {
   function refreshCounts(){
     const list = load();
     document.getElementById('waitCount').textContent = list.filter(x => x.type === 'waitlist').length;
-    document.getElementById('foundCount').textContent = list.filter(x => x.type === 'founder').length;
   }
   refreshCounts();
 
@@ -529,18 +523,24 @@ const MIZAN_CONFIG = {
     name: ['اكتب اسمك من فضلك.','Please enter your name.']
   };
 
+  /* Answer labels (stable keys -> [Arabic, English]) for the WhatsApp message */
+  const LABELS = {
+    currentApp: { myfitnesspal:['MyFitnessPal','MyFitnessPal'], kilo:['كيلو (Kilo)','Kilo'], calo_meal_plan:['كالو أو اشتراك وجبات','Calo / meal plan'], none_gave_up:['ما أستخدم (وقفت)','None (gave up)'], other:['غير ذلك','Other'] },
+    topFeature: { free_barcode_scanner:['سكانر باركود مجاني','Free barcode scanner'], saudi_gulf_food_accuracy:['دقة سعرات الأكل والمطاعم السعودية','Accurate Saudi & Gulf food macros'], fast_2tap_arabic_logging:['تسجيل عربي سريع بضغطتين','Fast 2-tap Arabic logging'], no_ads_private_icloud:['بدون إعلانات وخصوصية iCloud','No ads & private iCloud'] },
+    willingnessToPay: { yes_definitely:['نعم أكيد','Yes, definitely'], maybe_after_free_trial:['ممكن بعد تجربة مجانية','Maybe after a free trial'], free_only:['مجاني فقط','Free only'] }
+  };
+
   /* ---------- WhatsApp button ---------- */
   function waLink(type, data){
     const num = String(MIZAN_CONFIG.whatsappNumber || '').replace(/\D/g,'');
     if (!num) return null;
     const en = isEn();
-    let msg;
-    if (type === 'founder') msg = en
-      ? 'Hi, I reserved a Founding Member spot for Mizan (SAR 10, refundable). Name: ' + data.name + ' — Contact: ' + data.contact
-      : 'مرحباً، حجزت عضوية المؤسسين في ميزان (١٠ ريال مستردة). الاسم: ' + data.name + ' — التواصل: ' + data.contact;
-    else msg = en
-      ? 'Hi, I joined the Mizan TestFlight waitlist.' + (data.name ? ' Name: ' + data.name : '') + ' — Contact: ' + data.contact
-      : 'مرحباً، سجّلت في قائمة انتظار ميزان (TestFlight).' + (data.name ? ' الاسم: ' + data.name : '') + ' — التواصل: ' + data.contact;
+    const lbl = k => (LABELS[k] && LABELS[k][data[k]]) ? LABELS[k][data[k]][en ? 1 : 0] : (en ? 'Not answered' : 'لم تتم الإجابة');
+    const msg = en
+      ? 'Hi, I joined the Mizan free TestFlight waitlist.' + (data.name ? ' Name: ' + data.name : '') + ' — Contact: ' + data.contact
+        + '\nCurrent app: ' + lbl('currentApp') + '\nMost important feature: ' + lbl('topFeature') + '\nWould pay SAR 79/year: ' + lbl('willingnessToPay')
+      : 'مرحباً، انضممت لقائمة الانتظار المجانية في ميزان (TestFlight).' + (data.name ? ' الاسم: ' + data.name : '') + ' — التواصل: ' + data.contact
+        + '\nالتطبيق الحالي: ' + lbl('currentApp') + '\nأهم ميزة: ' + lbl('topFeature') + '\nالدفع ٧٩ ريال/سنة: ' + lbl('willingnessToPay');
     return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
   }
 
@@ -555,7 +555,7 @@ const MIZAN_CONFIG = {
     } catch (e) { /* keep local copy; never block the confirmation */ }
   }
 
-  function handle(formId, errId, confirmId, type, requireName){
+  function handle(formId, errId, confirmId, type){
     const form = document.getElementById(formId);
     form.addEventListener('submit', function(ev){
       ev.preventDefault();
@@ -566,10 +566,27 @@ const MIZAN_CONFIG = {
       const contact = normalizeDigits(contactEl.value.trim());
       contactEl.classList.remove('invalid'); form.name.classList.remove('invalid');
       err.textContent = '';
-      if (requireName && !name) { err.textContent = MSG.name[isEn()?1:0]; form.name.classList.add('invalid'); form.name.focus(); return; }
+      const answers = {};
+      let firstMissing = null;
+      ['currentApp','topFeature','willingnessToPay'].forEach(k => {
+        const fs = form.querySelector('fieldset[data-name="' + k + '"]');
+        fs.classList.remove('invalid');
+        const picked = form.querySelector('input[name="' + k + '"]:checked');
+        answers[k] = picked ? picked.value : '';
+        if (!picked && !firstMissing) firstMissing = fs;
+      });
+      if (firstMissing) {
+        err.textContent = isEn() ? 'Please answer the 3 quick questions.' : 'جاوب على الأسئلة الثلاثة السريعة من فضلك.';
+        firstMissing.classList.add('invalid');
+        firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
       if (!validContact(contact)) { err.textContent = MSG.contact[isEn()?1:0]; contactEl.classList.add('invalid'); contactEl.focus(); return; }
       const entry = {
         type, name, contact,
+        currentApp: answers.currentApp,
+        topFeature: answers.topFeature,
+        willingnessToPay: answers.willingnessToPay,
         language: form.language ? form.language.value : html.lang,
         pageLanguage: html.lang,
         source: 'mizan-waitlist-pages',
@@ -587,8 +604,7 @@ const MIZAN_CONFIG = {
       confirm.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   }
-  handle('waitForm','wErr','wConfirm','waitlist',false);
-  handle('foundForm','fErr','fConfirm','founder',true);
+  handle('waitForm','wErr','wConfirm','waitlist');
 })();
 </script>
 </body>
