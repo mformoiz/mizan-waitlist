@@ -2,628 +2,387 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ميزان — تطبيق حساب السعرات للأكل السعودي</title>
-<meta name="description" content="احسب سعراتك وبروتينك في ثانيتين — بالعربي، وبسكانر باركود مجاني.">
-<meta name="theme-color" content="#059669">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white' font-family='Arial'%3E%D9%85%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كالوري السعودية — Kalori SA — قائمة الانتظار | احسب سعراتك بالعربي</title>
+<meta name="description" content="تطبيق آيفون عربي بالكامل لحساب السعرات والماكروز، مع أكلات ومطاعم سعودية موثّقة المصدر. سجّل في قائمة الانتظار واحصل فوراً على دليل سعرات أهم ٥٠ أكلة سعودية PDF مجاناً.">
+<meta property="og:title" content="كالوري السعودية — Kalori SA — قائمة الانتظار">
+<meta property="og:description" content="هدية فورية عند التسجيل: دليل سعرات أهم ٥٠ أكلة سعودية PDF مجاناً. تجربة مجانية ٧ أيام، بدون إعلانات.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta name="theme-color" content="#0E5A43">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E5A43'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23F1CF8A' stroke-width='6' stroke-dasharray='85 28' transform='rotate(-90 32 32)'/%3E%3C/svg%3E">
 <style>
-:root{
-  --bg:#ffffff; --surface:#f6f8f7; --slate-900:#0f172a; --slate-700:#334155; --slate-600:#475569; --slate-500:#64748b;
-  --line:#e2e8f0; --emerald:#059669; --emerald-dark:#047857; --emerald-deep:#065f46; --mint:#d1fae5; --mint-soft:#ecfdf5;
-  --radius:22px; --shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px -12px rgba(15,23,42,.14);
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--slate-900);font-family:"Cairo","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;overflow-x:hidden}
-html[dir="ltr"] body{font-family:"Inter","Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-img,svg{max-width:100%}
+@font-face{font-family:"Cairo";src:url("fonts/cairo.ttf") format("truetype");font-weight:200 1000;font-display:swap}
+:root{--bg:#F7F4EE;--card:#FFFFFF;--green:#0E5A43;--green-d:#0B5139;--green-l:#E6F1EC;--ink:#1A202C;--muted:#5B6472;--line:#E4DED2;--sand:#F1EBDF;--gold:#B8862B;--gold-l:#F1CF8A;--cream:#FBF3E2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Cairo","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.75}
 a{color:inherit}
-.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
-.en{display:none}
-html[lang="en"] .ar{display:none}
-html[lang="en"] .en{display:revert}
-html[lang="en"] span.en,html[lang="en"] b.en{display:inline}
-html[lang="en"] div.en,html[lang="en"] p.en,html[lang="en"] h1.en,html[lang="en"] h2.en,html[lang="en"] h3.en,html[lang="en"] li.en{display:block}
-html[lang="en"] li.en{display:list-item}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header.top{padding:14px 0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--green-d);font-size:17px}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:12px;line-height:1.2}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--green);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.logo i{width:20px;height:20px;border-radius:50%;border:4px solid var(--gold-l);border-left-color:rgba(241,207,138,.3);display:block}
+.top .link{font-weight:700;color:var(--green-d);text-decoration:none;font-size:14.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
 
-/* Nav */
-.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px;}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}
-.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#10b981,#047857);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:0 6px 14px -6px rgba(5,150,105,.6)}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.lang-btn{border:1px solid var(--line);background:#fff;color:var(--slate-900);font:inherit;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
-.lang-btn:hover{border-color:var(--emerald);color:var(--emerald-dark)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;padding:14px 24px;min-height:50px;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
-.btn:active{transform:scale(.98)}
-.btn-primary{background:var(--emerald);color:#fff;box-shadow:0 10px 24px -10px rgba(5,150,105,.7)}
-.btn-primary:hover{background:var(--emerald-dark)}
-.btn-dark{background:var(--slate-900);color:#fff}
-.btn-ghost{background:#fff;color:var(--slate-900);border:1px solid var(--line)}
-.btn-sm{padding:9px 16px;min-height:40px;font-size:14px}
-.btn-block{width:100%}
-:focus-visible{outline:3px solid #6ee7b7;outline-offset:2px}
+.hero{background:linear-gradient(160deg,#0B5139 0%,#0E5A43 55%,#0F6A4F 100%);color:#fff;border-radius:24px;padding:40px 36px;margin-top:6px;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:10px;border:1px solid rgba(232,196,120,.35);border-radius:18px;pointer-events:none}
+.eyebrow{display:inline-block;border:1px solid #E3BE72;color:var(--gold-l);border-radius:999px;padding:3px 14px;font-weight:700;font-size:13.5px;margin-bottom:14px}
+.hero h1{font-size:38px;line-height:1.4;font-weight:800}
+.hero h1 span{color:var(--gold-l)}
+.hero .lead{font-size:19px;color:#F3E8CF;font-weight:700;margin-top:8px}
+.hero .longevity{margin-top:10px;color:#DCEBE4;font-size:15px}
+.hero .desc{margin-top:12px;color:#EAF3EF;font-size:15px}
 
-/* Hero */
-.hero{position:relative;padding:48px 0 24px;background:radial-gradient(900px 420px at 80% -10%,#d1fae5 0%,rgba(209,250,229,0) 60%),linear-gradient(#ffffff,#f8fafc)}
-.hero-grid{display:grid;gap:36px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--mint-soft);color:var(--emerald-deep);border:1px solid #a7f3d0;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--emerald)}
-h1{font-size:clamp(30px,6.4vw,52px);line-height:1.25;margin:18px 0 16px;font-weight:800;letter-spacing:-.01em}
-html[dir="ltr"] h1{line-height:1.12;letter-spacing:-.025em}
-.sub{font-size:clamp(17px,2.4vw,20px);color:var(--slate-700);margin:0 0 26px;max-width:620px}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--slate-600);font-size:14.5px;font-weight:600}
-.trust span::before{content:"✓";color:var(--emerald);font-weight:800;margin-inline-end:6px}
-.hero-phone{display:flex;justify-content:center}
+.signup{background:#fff;color:var(--ink);border-radius:18px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.18);position:relative}
+.signup .gift{display:inline-block;background:var(--cream);border:1px solid #E3BE72;color:#7A5A17;border-radius:999px;padding:2px 12px;font-weight:800;font-size:13px;margin-bottom:8px}
+.signup h2{font-size:18px;font-weight:800;color:var(--green-d);line-height:1.5;margin-bottom:12px}
+.signup form{display:flex;flex-direction:column;gap:10px}
+input[type=email]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#FBFAF7;text-align:right;direction:rtl}
+input[type=email]:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(14,90,67,.15)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;font-size:16px;border:none;border-radius:12px;padding:13px 18px;cursor:pointer;text-decoration:none;text-align:center;transition:transform .08s ease, filter .15s ease}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-gold{background:var(--gold-l);color:var(--green-d)}
+.btn-gold:hover{filter:brightness(1.04)}
+.btn-wa{background:#1FA855;color:#fff}
+.btn[disabled]{opacity:.7;cursor:progress}
+.err{color:#B42318;font-size:13.5px;font-weight:700;min-height:0}
+.fine{font-size:12.5px;color:var(--muted);margin-top:10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
-section{padding:64px 0}
-.section-head{text-align:center;max-width:680px;margin:0 auto 36px}
-.section-head h2{font-size:clamp(26px,4.4vw,38px);line-height:1.3;margin:0 0 10px;font-weight:800}
-.section-head p{margin:0;color:var(--slate-600);font-size:17px}
-.eyebrow{color:var(--emerald-dark);font-weight:800;font-size:14px;letter-spacing:.02em;margin-bottom:8px}
+.thanks{display:none}
+.thanks.show{display:block}
+.signup.done form,.signup.done .intro-only{display:none}
+.thanks .ok{width:46px;height:46px;border-radius:50%;background:var(--green-l);color:var(--green-d);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;margin-bottom:8px}
+.thanks h2{font-size:20px}
+.thanks .dl{display:flex;width:100%;margin:6px 0 14px}
+.founding{border:1.5px solid #E3BE72;background:var(--cream);border-radius:14px;padding:14px;margin-bottom:12px}
+.founding h3{font-size:16px;font-weight:800;color:#7A5A17;margin-bottom:4px}
+.founding p{font-size:14px;color:#3A4250;margin-bottom:10px}
+.founding .btn{width:100%}
+.founding .pending{background:#fff;border:1px dashed #D9B266;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700;color:#7A5A17}
+.founding small{display:block;margin-top:8px;color:var(--muted);font-size:12px}
+.thanks .wa{width:100%}
 
-/* Benefits */
-.benefits{display:grid;gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
-.icon{width:48px;height:48px;border-radius:14px;background:var(--mint);color:var(--emerald-deep);display:grid;place-items:center;margin-bottom:16px}
-.icon svg{width:26px;height:26px}
-.card h3{margin:0 0 8px;font-size:20px;font-weight:800}
-.card p{margin:0;color:var(--slate-600)}
+.trust{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px}
+.trust span{font-size:13.5px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--green-d)}
 
-/* Phones */
-.screens{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.phones{display:grid;gap:36px;justify-items:center}
-.phone-item{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;max-width:340px}
-.caption{text-align:center}
-.caption h3{margin:0 0 4px;font-size:19px;font-weight:800}
-.caption p{margin:0;color:var(--slate-600);font-size:15px}
-.phone{width:290px;max-width:100%;aspect-ratio:290/600;border-radius:46px;background:#0b1220;padding:10px;box-shadow:0 30px 60px -24px rgba(15,23,42,.45),0 0 0 2px #1e293b inset;position:relative;flex:none}
-.screen{position:relative;width:100%;height:100%;border-radius:37px;background:#f8fafc;overflow:hidden;color:var(--slate-900);font-size:12px;line-height:1.45}
-.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:14px;background:#0b1220;z-index:5}
-.statusbar{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 4px;font-size:11px;font-weight:700;direction:ltr}
-.app{padding:10px 14px 14px;height:calc(100% - 34px);display:flex;flex-direction:column;gap:10px}
-.apptitle{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:16px}
-.badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:800;white-space:nowrap}
-.badge-green{background:#059669;color:#fff}
-.badge-mint{background:var(--mint);color:var(--emerald-deep)}
-.badge-dark{background:var(--slate-900);color:#fff}
+section.block{margin-top:44px}
+h2.sec{font-size:26px;font-weight:800;color:var(--green-d);text-align:center;line-height:1.45}
+p.sub{text-align:center;color:var(--muted);margin-top:4px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--green-l);color:var(--green-d);font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px}
+.step h3{font-size:17px;font-weight:800;color:var(--green-d)}
+.step p{font-size:14px;color:var(--muted)}
 
-/* Scanner screen */
-.camera{position:relative;border-radius:22px;background:linear-gradient(160deg,#1f2937,#0f172a);height:250px;overflow:hidden;flex:none}
-.yog{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#ffffff,#e5e7eb 70%,#cbd5e1);box-shadow:0 12px 24px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.yog .lid{position:absolute;top:-6px;width:126px;height:22px;border-radius:50%;background:linear-gradient(#34d399,#059669)}
-.yog b{color:#047857;font-size:15px;margin-top:10px}
-.yog small{color:#334155;font-size:9px;font-weight:700}
-.barcode{display:flex;gap:2px;height:16px;margin-top:4px;direction:ltr}
-.barcode i{display:block;background:#0f172a;width:2px}
-.barcode i:nth-child(3n){width:4px}.barcode i:nth-child(4n){width:1px}
-.scanframe{position:absolute;inset:34px 30px;border-radius:16px}
-.scanframe::before,.scanframe::after,.scanframe span::before,.scanframe span::after{content:"";position:absolute;width:26px;height:26px;border:3px solid #6ee7b7}
-.scanframe::before{top:0;left:0;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
-.scanframe::after{top:0;right:0;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
-.scanframe span::before{bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 10px}
-.scanframe span::after{bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 10px 0}
-.laser{position:absolute;left:36px;right:36px;top:50%;height:2px;background:#34d399;box-shadow:0 0 12px #34d399;animation:scan 2.4s ease-in-out infinite}
-@keyframes scan{0%,100%{transform:translateY(-70px)}50%{transform:translateY(70px)}}
-@media (prefers-reduced-motion:reduce){.laser{animation:none}}
-.result{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow)}
-.result .top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
-.result .name{font-weight:800;font-size:13px}
-.result .meta{color:var(--slate-600);font-size:11px}
-.macros{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
-.macros div{background:var(--mint-soft);border-radius:12px;text-align:center;padding:6px 2px}
-.macros b{display:block;font-size:14px;color:var(--emerald-deep)}
-.macros small{color:var(--slate-600);font-size:10px;font-weight:600}
-.addbtn{margin-top:auto;background:var(--emerald);color:#fff;border-radius:14px;text-align:center;padding:11px;font-weight:800;font-size:13px}
+.giftband{margin-top:44px;background:var(--cream);border:1.5px solid #E3BE72;border-radius:20px;padding:24px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.pdfmock{width:92px;height:124px;border-radius:10px;background:linear-gradient(160deg,#0B5139,#0E5A43);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:12px;line-height:1.4;border:1px solid #E3BE72;box-shadow:0 6px 16px rgba(11,81,57,.25)}
+.pdfmock b{color:var(--gold-l);font-size:24px}
+.giftband h2{font-size:21px;font-weight:800;color:var(--green-d);line-height:1.45}
+.giftband p{font-size:14.5px;color:#3A4250}
 
-/* Search screen */
-.searchbox{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;color:var(--slate-600);font-weight:600}
-.chips{display:flex;gap:6px;overflow:hidden}
-.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;white-space:nowrap}
-.chip.on{background:var(--slate-900);color:#fff;border-color:var(--slate-900)}
-.food{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 11px;display:grid;gap:4px}
-.food .row1{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.food .fname{font-weight:800;font-size:12.5px}
-.food .portion{color:var(--slate-600);font-size:10.5px;font-weight:600}
-.food .mrow{display:flex;gap:10px;font-size:11px;font-weight:700;color:var(--slate-700)}
-.food .mrow b{color:var(--emerald-deep)}
-.verified{background:var(--mint);color:var(--emerald-deep);border-radius:999px;padding:2px 7px;font-size:9.5px;font-weight:800;white-space:nowrap}
-.src{color:var(--slate-500);font-size:9.5px;font-weight:600}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.tier{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.tier.gold{border:2px solid #D9A94B;background:linear-gradient(180deg,#FFFDFA 0%,#FFFFFF 100%)}
+.tier.pro{border:2px solid var(--green)}
+.tier .tag{align-self:flex-start;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 12px;background:#EEF1F4;color:#475467;margin-bottom:8px}
+.tier.gold .tag{background:var(--cream);color:#7A5A17;border:1px solid #E3BE72}
+.tier.pro .tag{background:var(--green);color:#fff}
+.tier h3{font-size:21px;font-weight:800;color:var(--green-d)}
+.tier .price{font-size:28px;font-weight:800;color:var(--ink);margin-top:6px;line-height:1.3}
+.tier .price small{font-size:14px;color:var(--muted);font-weight:700}
+.tier .was{font-size:14px;color:var(--muted);font-weight:600}
+.tier ul{list-style:none;margin:14px 0 16px}
+.tier li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px;display:flex;gap:8px}
+.tier li:before{content:"✓";color:var(--green);font-weight:800;flex:none}
+.tier .btn{margin-top:auto}
+.lifetime{margin-top:14px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14.5px}
+.lifetime b{color:var(--green-d)}
+.trial{margin-top:14px;text-align:center;font-weight:800;color:var(--green-d)}
 
-/* Dashboard */
-.rings{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;align-items:center;gap:10px}
-.ringwrap{position:relative;width:118px;height:118px;flex:none}
-.ringwrap svg{transform:rotate(-90deg);width:100%;height:100%}
-.ringcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ringcenter b{font-size:20px;line-height:1}
-.ringcenter small{font-size:9.5px;color:var(--slate-600);font-weight:700}
-.legend{display:grid;gap:8px;flex:1}
-.legend div{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700}
-.legend i{width:10px;height:10px;border-radius:50%;flex:none}
-.legend b{margin-inline-start:auto}
-.copybtn{background:var(--slate-900);color:#fff;border-radius:14px;text-align:center;padding:10px;font-weight:800;font-size:12.5px}
-.meal{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px}
-.meal b{font-size:12px}
-.meal small{display:block;color:var(--slate-600);font-size:10px;font-weight:600}
-.meal .kc{font-weight:800;color:var(--emerald-deep);font-size:12px;white-space:nowrap}
-.tabbar{margin-top:auto;display:flex;justify-content:space-around;background:#fff;border:1px solid var(--line);border-radius:16px;padding:7px 4px;font-size:10px;font-weight:700;color:var(--slate-600)}
-.tabbar .on{color:var(--emerald-dark)}
+.faq{max-width:760px;margin:20px auto 0}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+summary{font-weight:800;color:var(--green-d);cursor:pointer}
+details p{margin-top:6px;color:#3A4250;font-size:15px}
 
-/* Waitlist form */
-.forms{max-width:720px;margin:0 auto}
-.formcard{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.formcard h3{margin:10px 0 6px;font-size:24px;font-weight:800}
-.formcard .desc{margin:0 0 18px;color:var(--slate-600)}
-.q{border:0;padding:0;margin:18px 0 0;min-width:0}
-.q legend{font-weight:800;font-size:16.5px;color:var(--slate-900);padding:0;margin-bottom:10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.qnum{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--emerald-deep);font-size:13px;font-weight:800;flex:none}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pillopt{position:relative;display:inline-flex}
-.pillopt input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-.pillopt > span{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px;cursor:pointer;min-height:44px;transition:background .12s ease,border-color .12s ease,color .12s ease;user-select:none;-webkit-tap-highlight-color:transparent}
-.pillopt > span:hover{border-color:var(--emerald)}
-.pillopt input:checked + span{background:var(--emerald);border-color:var(--emerald);color:#fff;box-shadow:0 6px 16px -8px rgba(5,150,105,.8)}
-.pillopt input:checked + span::before{content:"✓";font-weight:800}
-.pillopt input:focus-visible + span{outline:3px solid #6ee7b7;outline-offset:2px}
-.q.invalid .pillopt > span{border-color:#fca5a5}
-.contact-block{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
-.contact-block h4{margin:0 0 4px;font-size:17px;font-weight:800}
-label{display:block;font-weight:700;font-size:14.5px;margin:12px 0 6px;color:var(--slate-900)}
-.opt{font-weight:500;color:var(--slate-500)}
-input[type=text],select{width:100%;font:inherit;font-size:16px;color:#0f172a;background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;padding:13px 14px;min-height:50px;-webkit-appearance:none;appearance:none}
-input::placeholder{color:#64748b;opacity:1}
-input[type=text]:focus,select:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 4px rgba(16,185,129,.2)}
-input.invalid{border-color:#dc2626}
-select{background-image:linear-gradient(45deg,transparent 50%,#475569 50%),linear-gradient(135deg,#475569 50%,transparent 50%);background-repeat:no-repeat;background-size:6px 6px,6px 6px;background-position:left 18px center,left 12px center;padding-left:32px}
-html[dir="ltr"] select{background-position:right 12px center,right 18px center;padding-left:14px;padding-right:32px}
-.err{color:#b91c1c;font-weight:700;font-size:13.5px;margin-top:6px;min-height:0}
-form .btn{margin-top:20px}
-.fine{font-size:13px;color:var(--slate-600);margin:12px 0 0;text-align:center}
-.counter{display:flex;align-items:center;gap:10px;background:var(--mint-soft);border:1px solid #a7f3d0;color:var(--emerald-deep);border-radius:14px;padding:10px 14px;font-weight:700;font-size:14.5px;margin-bottom:6px}
-.counter b{font-size:20px}
-.confirm{display:none;border-radius:18px;padding:20px;background:#ecfdf5;border:2px solid #059669;color:#064e3b;margin-top:8px}
-.confirm.show{display:block}
-.confirm h4{margin:0 0 6px;font-size:20px;color:#064e3b;font-weight:800}
-.confirm p{margin:0 0 10px;color:#065f46;font-weight:600}
-.confirm .btn{margin-top:6px}
-.check{width:44px;height:44px;border-radius:50%;background:#059669;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;margin-bottom:10px}
-.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+footer{margin:50px 0 0;padding:26px 0 34px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13.5px}
+footer .disc{max-width:760px;margin:0 auto 8px}
 
-/* FAQ / footer */
-.faq{display:grid;gap:12px;max-width:760px;margin:0 auto}
-details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-summary{font-weight:800;cursor:pointer;font-size:16.5px}
-details p{color:var(--slate-600);margin:10px 0 0}
-footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--slate-600);font-size:14px;text-align:center}
-footer .brand{justify-content:center;font-size:18px;margin-bottom:8px}
-
-@media (min-width:760px){
-  .hero{padding:72px 0 40px}
-  .hero-grid{grid-template-columns:1.15fr .85fr}
-  .benefits{grid-template-columns:repeat(3,1fr)}
-  .phones{grid-template-columns:repeat(3,1fr);gap:24px}
-  .formcard{padding:34px}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding:30px 20px;gap:22px;border-radius:20px}
+  .hero h1{font-size:29px}
+  .hero .lead{font-size:17px}
+  .steps{grid-template-columns:1fr}
+  .tiers{grid-template-columns:1fr}
+  .giftband{grid-template-columns:1fr;text-align:center;justify-items:center}
+  h2.sec{font-size:22px}
 }
-@media (max-width:380px){
-  .phone{width:270px}
-  .wrap{padding:0 16px}
+@media (max-width:420px){
+  .wrap{padding:0 12px}
+  .top .link{display:none}
+  .hero h1{font-size:26px}
+  .signup{padding:18px 16px}
 }
 </style>
 </head>
 <body>
-
-<header class="nav">
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="logo" aria-hidden="true">م</span><span><span class="ar">ميزان</span><span class="en">Mizan</span></span></a>
-    <div class="nav-actions">
-      <a class="btn btn-primary btn-sm" href="#join"><span class="ar">انضم</span><span class="en">Join</span></a>
-      <button class="lang-btn" id="langToggle" type="button" aria-label="Switch to English">English</button>
-    </div>
+    <div class="brand"><span class="logo" aria-hidden="true"><i></i></span><span>كالوري السعودية — Kalori SA<small>Kalori SA · آيفون</small></span></div>
+    <a class="link" href="#pricing">الباقات والأسعار</a>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="pill"><span class="dot"></span><span class="ar">قريباً على iPhone — النسخة التجريبية مفتوحة</span><span class="en">Coming soon to iPhone — TestFlight beta open</span></span>
-        <h1 class="ar">احسب سعراتك وبروتينك في ثانيتين — بالعربي، وبسكانر باركود مجاني.</h1>
-        <h1 class="en">Track your calories and protein in 2 taps — built for Saudi food, with a free barcode scanner.</h1>
-        <p class="sub ar">أول تطبيق iPhone سريع لحساب السعرات للأكل السعودي والخليجي، بسعرات موثّقة ومصدر واضح لكل وجبة — صوّر وجبتك وتطلع لك السعرات والماكروز في ثواني، مع تنبيه تقديري لو الوجبة عالية بالسكر المضاف — بدون إعلانات، وبدون اشتراك عشان تمسح باركود.</p>
-        <p class="sub en">A fast, Arabic-first iPhone calorie tracker with verified Saudi &amp; Gulf dishes and restaurant macros. Snap a photo of any meal for calories and macros in seconds, plus estimated sugar-spike alerts. No ads, no forced account, and no paywall just to scan a barcode.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#join"><span class="ar">انضم لقائمة الانتظار المجانية</span><span class="en">Join Free Waitlist</span></a>
-        </div>
-        <div class="trust">
-          <span class="ar">📸 تصوير الوجبة</span><span class="en">📸 Photo logging</span>
-          <span class="ar">تنبيهات السكر التقديرية</span><span class="en">Sugar-spike alerts</span>
-          <span class="ar">عربي ١٠٠٪</span><span class="en">100% Arabic</span>
-          <span class="ar">بدون إعلانات</span><span class="en">No ads</span>
-          <span class="ar">iCloud خاص</span><span class="en">Private iCloud</span>
-        </div>
-      </div>
-      <div class="hero-phone" id="heroPhone"></div>
+<main class="wrap">
+  <section class="hero" id="join">
+    <div>
+      <span class="eyebrow">قريباً على آيفون · قائمة الانتظار مفتوحة</span>
+      <h1>احسب سعراتك <span>بالعربي</span>…<br>والأكلات السعودية والمطاعم بضغطة</h1>
+      <p class="lead">خلّها بسيطة: افتح الكاميرا… واضغط تسجيل.</p>
+      <p class="longevity">لأن عافيتك وجودة حياتك على المدى الطويل تبدأ من أكلك اليوم.</p>
+      <p class="desc">تطبيق آيفون عربي بالكامل (من اليمين لليسار): ماسح باركود، وأكلات ومطاعم سعودية وخليجية موثّقة المصدر، بدون إعلانات، وبياناتك محفوظة على جهازك.</p>
     </div>
-  </section>
 
-  <section id="why">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow"><span class="ar">ليش ميزان مختلف؟</span><span class="en">Why Mizan is different</span></div>
-        <h2 class="ar">مصمم للأكل اللي نأكله فعلاً</h2>
-        <h2 class="en">Designed for the food we actually eat</h2>
+    <div class="signup" id="signupCard">
+      <div class="intro-only">
+        <span class="gift">هدية فورية عند التسجيل</span>
+        <h2>سجّل في قائمة الانتظار واحصل فوراً على دليل سعرات أهم ٥٠ أكلة سعودية (PDF مجاناً)</h2>
       </div>
-      <div class="benefits">
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
-          <h3 class="ar">صوّر وجبتك واعرف سعراتها</h3>
-          <h3 class="en">Snap a photo, get calories</h3>
-          <p class="ar">صورة وحدة لأي وجبة تعطيك تقدير السعرات والماكروز في ثواني.</p>
-          <p class="en">Snap any meal to estimate calories and macros in seconds.</p>
+      <form id="waitlistForm" novalidate>
+        <label for="email" class="hp">البريد الإلكتروني</label>
+        <input type="email" id="email" name="email" placeholder="إيميلك هنا" autocomplete="email" inputmode="email" required aria-describedby="formErr">
+        <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn btn-primary" id="submitBtn">سجّلني واحصل على الدليل المجاني</button>
+        <div class="err" id="formErr" role="alert" aria-live="polite"></div>
+      </form>
+      <p class="fine intro-only">التطبيق مدفوع مع <b>تجربة مجانية ٧ أيام</b> · بدون إعلانات · لن نرسل لك رسائل مزعجة.</p>
+
+      <div class="thanks" id="thanks" aria-live="polite">
+        <div class="ok" aria-hidden="true">✓</div>
+        <h2>تم تسجيلك، شكراً لك</h2>
+        <p style="font-size:14.5px;color:#3A4250">هديتك جاهزة للتحميل الآن:</p>
+        <a class="btn btn-primary dl" id="downloadBtn" href="saudi-top-50-calories-ar.pdf" download="saudi-top-50-calories-ar.pdf">تحميل دليل أهم ٥٠ أكلة سعودية (PDF)</a>
+
+        <div class="founding" id="foundingCard">
+          <h3>عضوية المؤسسين مجانية</h3>
+          <p>تسجيلك في قائمة الانتظار يكفي. بعد إطلاق التطبيق بنرسل لك على إيميلك رمز <b>FOUNDER50</b>، وتستخدمه داخل التطبيق للاشتراك في الباقة <b>الذهبية بـ ٢٩ ر.س/سنة</b>. الرمز لأول ٥٠ مشترك في الذهبية.</p>
+          <small>ما فيه أي دفع الآن، والتسجيل في قائمة الانتظار مجاني.</small>
         </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
-          <h3 class="ar">تنبيهات ارتفاع السكر التقديرية</h3>
-          <h3 class="en">Estimated sugar-spike alerts</h3>
-          <p class="ar">ننبهك قبل أو بعد التسجيل لو الوجبة عالية بالسكر المضاف أو الكربوهيدرات المكررة، بناءً على تقدير السكر المضاف والحمل الجلايسيمي.</p>
-          <p class="en">A heads-up before or after logging when a meal is high in added sugar or refined carbs, based on estimated added sugar and glycaemic load.</p>
-          <p class="ar" style="font-size:12px;color:#64748b;margin-top:8px">تقدير غذائي فقط — مو قراءة سكر الدم ولا نصيحة طبية.</p>
-          <p class="en" style="font-size:12px;color:#64748b;margin-top:8px">Nutrition estimate only — not a blood-glucose reading or medical advice.</p>
-        </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M14 8v8M17 8v8"/></svg></div>
-          <h3 class="ar">سكانر باركود مجاني للأبد</h3>
-          <h3 class="en">Free barcode scanner, forever</h3>
-          <p class="ar">امسح منتجات السوبرماركت السعودية فوراً بدون اشتراك.</p>
-          <p class="en">Scan local supermarket products instantly without a subscription.</p>
-        </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <h3 class="ar">أكلنا ومطاعمنا بدقة حقيقية</h3>
-          <h3 class="en">Verified Saudi &amp; Gulf foods</h3>
-          <p class="ar">كبسة، مندي، البيك، الطازج، ماما نورة — كل وجبة بمصدرها ووزنها الحقيقي، مو أرقام عشوائية.</p>
-          <p class="en">Kabsa, Al Baik, Al Tazaj, Mama Noura — real portions with visible sources, not made-up numbers.</p>
-        </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
-          <h3 class="ar">تسجيل بضغطتين وبدون إزعاج</h3>
-          <h3 class="en">2-tap speed, zero bloat</h3>
-          <p class="ar">واجهة عربية ١٠٠٪، نسخ وجبات أمس بضغطة، بدون إعلانات، وبياناتك محفوظة في iCloud الخاص فيك.</p>
-          <p class="en">Full RTL Arabic + English, one-tap "copy yesterday", no ads, and private iCloud sync.</p>
-        </div>
+
+        <a class="btn btn-wa wa" id="waShare" href="#" target="_blank" rel="noopener">شارك قائمة الانتظار عبر واتساب</a>
       </div>
     </div>
   </section>
 
-  <section class="screens" id="screens">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow"><span class="ar">نظرة داخل التطبيق</span><span class="en">Inside the app</span></div>
-        <h2 class="ar">ثلاث شاشات، وكل شي واضح</h2>
-        <h2 class="en">Three screens, everything clear</h2>
-        <p class="ar">تصاميم أولية للنسخة التجريبية.</p>
-        <p class="en">Preview designs for the beta.</p>
-      </div>
-      <div class="phones">
-        <div class="phone-item">
-          <div class="phone" data-mock="scanner"></div>
-          <div class="caption">
-            <h3 class="ar">١. سكانر باركود مجاني</h3><h3 class="en">1. Free barcode scanner</h3>
-            <p class="ar">امسح وخذ البروتين والسعرات فوراً.</p><p class="en">Scan and get protein and calories instantly.</p>
-          </div>
-        </div>
-        <div class="phone-item">
-          <div class="phone" data-mock="search"></div>
-          <div class="caption">
-            <h3 class="ar">٢. بحث موثّق للأكل السعودي والخليجي</h3><h3 class="en">2. Verified Saudi &amp; Gulf food search</h3>
-            <p class="ar">حصص حقيقية، ماكروز، ومصدر واضح.</p><p class="en">Real portions, macros, and a visible source.</p>
-          </div>
-        </div>
-        <div class="phone-item">
-          <div class="phone" data-mock="dash"></div>
-          <div class="caption">
-            <h3 class="ar">٣. لوحة الماكروز بضغطتين</h3><h3 class="en">3. 2-tap daily macro dashboard</h3>
-            <p class="ar">حلقات السعرات والبروتين، ونسخ أمس بضغطة.</p><p class="en">Calorie and protein rings, plus one-tap copy yesterday.</p>
-          </div>
-        </div>
-      </div>
+  <div class="trust">
+    <span>تجربة مجانية ٧ أيام</span>
+    <span>بدون إعلانات</span>
+    <span>خصوصية تامة، بياناتك على جهازك</span>
+    <span>بدون حساب إجباري</span>
+    <span>أسعار واضحة من البداية</span>
+  </div>
+
+  <section class="block">
+    <h2 class="sec">ثلاث خطوات بس… وخلاص</h2>
+    <div class="steps">
+      <div class="step"><div class="n">١</div><h3>افتح الكاميرا</h3><p>من داخل التطبيق، ووجّهها على المنتج.</p></div>
+      <div class="step"><div class="n">٢</div><h3>امسح الباركود</h3><p>ماسح باركود بلا حدود ضمن اشتراكك.</p></div>
+      <div class="step"><div class="n">٣</div><h3>اضغط تسجيل</h3><p>وتنضاف السعرات والماكروز ليومك.</p></div>
     </div>
   </section>
 
-  <section id="join">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow"><span class="ar">كن من الأوائل</span><span class="en">Be among the first</span></div>
-        <h2 class="ar">انضم لقائمة الانتظار</h2>
-        <h2 class="en">Join the waitlist</h2>
-        <p class="ar">سجّل مجاناً للنسخة التجريبية، وجاوب على ٣ أسئلة سريعة تساعدنا نبني التطبيق اللي تبيه.</p>
-        <p class="en">Sign up free for the TestFlight beta and answer 3 quick questions to help us build the app you want.</p>
-      </div>
-
-      <div class="forms">
-        <!-- Free waitlist + qualification -->
-        <div class="formcard" id="waitlist">
-          <span class="badge badge-mint" style="align-self:flex-start"><span class="ar">مجاني ١٠٠٪ • أقل من دقيقة</span><span class="en">100% free • under a minute</span></span>
-          <h3 class="ar">قائمة الانتظار المجانية + ٣ أسئلة سريعة</h3>
-          <h3 class="en">Free TestFlight Waitlist + 3 Quick Questions</h3>
-          <p class="desc ar">كن من أول من يجرب ميزان على iPhone قبل الإطلاق. اختر إجابة وحدة لكل سؤال.</p>
-          <p class="desc en">Be among the first to try Mizan on iPhone before launch. Pick one answer per question.</p>
-          <div class="counter"><b id="waitCount">0</b><span class="ar">تسجيل في هذا المتصفح</span><span class="en">sign-ups on this browser</span></div>
-
-          <form id="waitForm" novalidate>
-            <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-          <fieldset class="q" id="q1" data-name="currentApp">
-            <legend><span class="qnum"><span class="ar">١</span><span class="en">1</span></span><span class="ar">أي تطبيق سعرات تستخدم حالياً؟</span><span class="en">Which calorie app do you use now?</span></legend>
-            <div class="pills">
-              <label class="pillopt"><input type="radio" name="currentApp" value="myfitnesspal"><span><span class="ar">MyFitnessPal</span><span class="en">MyFitnessPal</span></span></label>
-              <label class="pillopt"><input type="radio" name="currentApp" value="kilo"><span><span class="ar">كيلو (Kilo)</span><span class="en">Kilo</span></span></label>
-              <label class="pillopt"><input type="radio" name="currentApp" value="calo_meal_plan"><span><span class="ar">كالو أو اشتراك وجبات</span><span class="en">Calo / meal plan</span></span></label>
-              <label class="pillopt"><input type="radio" name="currentApp" value="none_gave_up"><span><span class="ar">ما أستخدم (وقفت)</span><span class="en">None (gave up)</span></span></label>
-              <label class="pillopt"><input type="radio" name="currentApp" value="other"><span><span class="ar">غير ذلك</span><span class="en">Other</span></span></label>
-            </div>
-          </fieldset>
-          <fieldset class="q" id="q2" data-name="topFeature">
-            <legend><span class="qnum"><span class="ar">٢</span><span class="en">2</span></span><span class="ar">وش أهم ميزة تهمك في التطبيق؟</span><span class="en">What matters most to you?</span></legend>
-            <div class="pills">
-              <label class="pillopt"><input type="radio" name="topFeature" value="photo_calorie_logging"><span><span class="ar">تصوير الوجبة لحساب السعرات</span><span class="en">Snap a photo for calories</span></span></label>
-              <label class="pillopt"><input type="radio" name="topFeature" value="sugar_spike_alerts"><span><span class="ar">تنبيهات ارتفاع السكر التقديرية</span><span class="en">Estimated sugar-spike alerts</span></span></label>
-              <label class="pillopt"><input type="radio" name="topFeature" value="free_barcode_scanner"><span><span class="ar">سكانر باركود مجاني</span><span class="en">Free barcode scanner</span></span></label>
-              <label class="pillopt"><input type="radio" name="topFeature" value="saudi_gulf_food_accuracy"><span><span class="ar">دقة سعرات الأكل والمطاعم السعودية</span><span class="en">Accurate Saudi &amp; Gulf food macros</span></span></label>
-              <label class="pillopt"><input type="radio" name="topFeature" value="no_ads_private_icloud"><span><span class="ar">بدون إعلانات وخصوصية iCloud</span><span class="en">No ads &amp; private iCloud</span></span></label>
-            </div>
-          </fieldset>
-          <fieldset class="q" id="q3" data-name="willingnessToPay">
-            <legend><span class="qnum"><span class="ar">٣</span><span class="en">3</span></span><span class="ar">لو التطبيق ضبط لك كل هذا، هل بتدفع ٧٩ ريال بالسنة؟</span><span class="en">If it nails all of this, would you pay SAR 79/year?</span></legend>
-            <div class="pills">
-              <label class="pillopt"><input type="radio" name="willingnessToPay" value="yes_definitely"><span><span class="ar">نعم أكيد</span><span class="en">Yes, definitely</span></span></label>
-              <label class="pillopt"><input type="radio" name="willingnessToPay" value="maybe_after_free_trial"><span><span class="ar">ممكن بعد تجربة مجانية</span><span class="en">Maybe after a free trial</span></span></label>
-              <label class="pillopt"><input type="radio" name="willingnessToPay" value="free_only"><span><span class="ar">مجاني فقط</span><span class="en">Free only</span></span></label>
-            </div>
-          </fieldset>
-
-            <div class="contact-block">
-            <h4><span class="ar">وين نرسل لك دعوة TestFlight؟</span><span class="en">Where should we send your TestFlight invite?</span></h4>
-            <label for="wName"><span class="ar">الاسم</span><span class="en">Name</span> <span class="opt ar">(اختياري)</span><span class="opt en">(optional)</span></label>
-            <input id="wName" name="name" type="text" autocomplete="name" data-ph-ar="اسمك" data-ph-en="Your name">
-            <label for="wContact"><span class="ar">الإيميل أو رقم الواتساب</span><span class="en">Email or WhatsApp number</span></label>
-            <input id="wContact" name="contact" type="text" inputmode="email" autocomplete="email" dir="auto" data-ph-ar="name@example.com أو 05xxxxxxxx" data-ph-en="name@example.com or 05xxxxxxxx" required>
-            <label for="wLang"><span class="ar">اللغة المفضلة</span><span class="en">Preferred language</span></label>
-            <select id="wLang" name="language">
-              <option value="ar">العربية</option>
-              <option value="en">English</option>
-            </select>
-            </div>
-            <div class="err" id="wErr" role="alert"></div>
-            <button class="btn btn-primary btn-block" type="submit"><span class="ar">انضم لقائمة الانتظار المجانية</span><span class="en">Join Free Waitlist</span></button>
-            <p class="fine ar">مجاني وبدون أي دفع. نستخدم بياناتك فقط لإرسال دعوة النسخة التجريبية.</p>
-            <p class="fine en">Free, with no payment. We only use your details to send your beta invite.</p>
-          </form>
-
-          <div class="confirm" id="wConfirm" role="status" aria-live="polite">
-            <div class="check">✓</div>
-            <h4 class="ar">تم تسجيلك في قائمة الانتظار! 🎉</h4>
-            <h4 class="en">You're on the waitlist! 🎉</h4>
-            <p class="ar">شكراً لك على إجاباتك. بنرسل لك دعوة TestFlight أول ما تفتح النسخة التجريبية.</p>
-            <p class="en">Thank you for your answers. We'll send your TestFlight invite as soon as the beta opens.</p>
-            <a class="btn btn-dark wa-btn" href="#" target="_blank" rel="noopener" style="display:none"><span class="ar">أكّد تسجيلك عبر واتساب</span><span class="en">Confirm on WhatsApp</span></a>
-          </div>
-        </div>
-      </div>
+  <section class="giftband">
+    <div class="pdfmock" aria-hidden="true"><span>دليل سعرات</span><b>٥٠</b><span>أكلة سعودية</span></div>
+    <div>
+      <h2>هدية فورية عند التسجيل: دليل سعرات أهم ٥٠ أكلة سعودية PDF مجاناً</h2>
+      <p>كبسة، مندي، جريش، شاورما، معصوب، تمر، قهوة سعودية وأكثر، مع الحصة والسعرات والبروتين والكارب والدهون، بتقديرات مرجعية واضحة المصدر.</p>
     </div>
+    <a class="btn btn-primary" href="#join">سجّل واحصل على الدليل</a>
   </section>
 
-  <section id="faq" style="background:var(--surface);border-top:1px solid var(--line)">
-    <div class="wrap">
-      <div class="section-head"><h2 class="ar">أسئلة شائعة</h2><h2 class="en">FAQ</h2></div>
-      <div class="faq">
-        <details><summary><span class="ar">هل سكانر الباركود مجاني فعلاً؟</span><span class="en">Is the barcode scanner really free?</span></summary><p class="ar">نعم، سكانر الباركود مجاني للأبد وبدون اشتراك.</p><p class="en">Yes — the barcode scanner is free forever, with no subscription.</p></details>
-        <details><summary><span class="ar">هل الانضمام لقائمة الانتظار مجاني؟</span><span class="en">Is joining the waitlist free?</span></summary><p class="ar">نعم، التسجيل مجاني بالكامل ولا نطلب أي بيانات دفع.</p><p class="en">Yes — signing up is completely free, and we never ask for payment details.</p></details>
-        <details><summary><span class="ar">وين تنحفظ بياناتي؟</span><span class="en">Where is my data stored?</span></summary><p class="ar">التطبيق يعتمد على iCloud الخاص فيك، وبدون إعلانات أو حساب إجباري.</p><p class="en">The app uses your private iCloud, with no ads and no forced account.</p></details>
-        <details><summary><span class="ar">متى يطلع التطبيق؟</span><span class="en">When does the app launch?</span></summary><p class="ar">نبدأ بالنسخة التجريبية على TestFlight، والمسجلين في القائمة هم أول من يحصل على الدعوة.</p><p class="en">We start with a TestFlight beta, and waitlist members get the invite first.</p></details>
+  <section class="block" id="pricing">
+    <h2 class="sec">باقات التطبيق</h2>
+    <p class="sub">ابدأ بتجربة مجانية ٧ أيام · بدون إعلانات في كل الباقات · الأسعار تقديرية</p>
+    <div class="tiers">
+      <div class="tier">
+        <span class="tag">للبداية</span>
+        <h3>الفضية – Silver</h3>
+        <div class="price">تجربة ٧ أيام<small> مجانية</small></div>
+        <div class="was">جرّب التطبيق بالكامل قبل الاشتراك</div>
+        <ul>
+          <li>واجهة عربية (من اليمين لليسار) وإنجليزية</li>
+          <li>دليل أهم ٥٠ أكلة سعودية PDF مجاناً</li>
+          <li>تسجيل يومي للسعرات والماكروز</li>
+          <li>تجربة ماسح الباركود</li>
+          <li>بدون إعلانات</li>
+        </ul>
+        <a class="btn btn-primary" href="#join">انضم لقائمة الانتظار</a>
       </div>
+      <div class="tier gold">
+        <span class="tag">الأكثر طلباً</span>
+        <h3>الذهبية – Gold</h3>
+        <div class="price">٢٩ ر.س<small> / سنة</small></div>
+        <div class="was">كل مزايا الفضية، وبالإضافة:</div>
+        <ul>
+          <li>ماسح باركود بلا حدود</li>
+          <li>أكلات ومطاعم سعودية موثّقة مع المصادر</li>
+          <li>تسجيل سريع بضغطتين</li>
+          <li>الربط مع Apple Health</li>
+          <li>مؤشرات أسبوعية لتقدّمك وتصدير CSV</li>
+          <li>بدون إعلانات</li>
+        </ul>
+        <a class="btn btn-gold" href="#join">انضم لقائمة الانتظار</a>
+      </div>
+      <div class="tier pro">
+        <span class="tag">الأكثر شمولاً</span>
+        <h3>البلاتينية – Platinum</h3>
+        <div class="price">٧٩ ر.س<small> / سنة</small></div>
+        <div class="was">كل مزايا الذهبية، وبالإضافة:</div>
+        <ul>
+          <li>تسجيل الوجبات بالصوت والصورة بالعربي</li>
+          <li>وضع رمضان: تنظيم السحور والإفطار والترطيب بتوازن</li>
+          <li>ساعة أبل وويدجت الشاشة الرئيسية</li>
+          <li>أولوية إضافة الأكلات الموثّقة التي تطلبها</li>
+          <li>مشاركة العائلة (Family Sharing) ومقاعد جماعية</li>
+        </ul>
+        <a class="btn btn-primary" href="#join">انضم لقائمة الانتظار</a>
+      </div>
+    </div>
+    <p class="trial">ابدأ بتجربة مجانية ٧ أيام، وألغِ في أي وقت من إعدادات Apple ID.</p>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">أسئلة شائعة</h2>
+    <div class="faq">
+      <details><summary>هل التطبيق مجاني؟</summary><p>التطبيق مدفوع، لكن تبدأ بتجربة مجانية ٧ أيام بدون إعلانات. أما دليل سعرات أهم ٥٠ أكلة سعودية فهو هدية مجانية عند التسجيل في قائمة الانتظار.</p></details>
+      <details><summary>كيف أحصل على عرض المؤسسين؟</summary><p>سجّل إيميلك في قائمة الانتظار مجاناً. بعد إطلاق التطبيق بنرسل لك رمز FOUNDER50، وتستخدمه داخل التطبيق للاشتراك في الباقة الذهبية بـ ٢٩ ر.س/سنة. الرمز لأول ٥٠ مشترك في الذهبية، والدفع يكون داخل التطبيق عبر Apple فقط.</p></details>
+      <details><summary>وين تنحفظ بياناتي؟</summary><p>على جهازك فقط. ما نبيع بياناتك، وما فيه إعلانات.</p></details>
+      <details><summary>هل الأرقام في الدليل دقيقة؟</summary><p>هي تقديرات مرجعية مبنية على USDA FoodData Central وجداول التغذية الخليجية، وقد تختلف الحصص الفعلية حسب كمية الزيت وطريقة الطبخ.</p></details>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="brand"><span class="logo" aria-hidden="true">م</span><span><span class="ar">ميزان</span><span class="en">Mizan</span></span></div>
-    <div class="ar">© ٢٠٢٦ ميزان — تطبيق حساب السعرات للأكل السعودي والخليجي.</div>
-    <div class="en">© 2026 Mizan — the calorie tracker for Saudi &amp; Gulf food.</div>
+    <p class="disc">كالوري السعودية (Kalori SA) · جميع الأسعار تقديرية وقابلة للتغيير قبل الإطلاق · الدليل للتوعية العامة ولا يُغني عن استشارة الطبيب أو أخصائي التغذية.</p>
+    <p>© ٢٠٢٦ كالوري السعودية — Kalori SA · صُنع بعناية في السعودية</p>
   </div>
 </footer>
 
 <script>
-/* ============================================================
-   MIZAN_CONFIG — lead capture settings
-   formEndpoint:   URL that accepts a JSON POST (e.g. Formspree,
-                   a Google Apps Script web app). Leave "" to only
-                   save submissions in the visitor's browser.
-   whatsappNumber: your WhatsApp number in international format,
-                   digits only (e.g. "9665XXXXXXXX"). Leave "" to
-                   hide the WhatsApp confirmation button.
-   ============================================================ */
-const MIZAN_CONFIG = {
-  formEndpoint: "",
-  whatsappNumber: ""
+/* =====================================================================
+   إعدادات قائمة الانتظار — عبّئ القيم هنا قبل الإطلاق
+   ---------------------------------------------------------------------
+   WAITLIST_ENDPOINT     : رابط استقبال التسجيل (Formspree / Brevo / Cloudflare Worker).
+                           يُرسل POST بصيغة JSON: {email, source, page, ts}
+                           اتركه فارغاً "" للمعاينة: ينجح التسجيل محلياً بدون إرسال.
+   TIKTOK_PIXEL_ID       : معرّف TikTok Pixel. اتركه فارغاً "" لتعطيل التتبع.
+   PUBLIC_PAGE_URL       : رابط الصفحة المنشور (يُستخدم في مشاركة واتساب). فارغ = رابط الصفحة الحالي.
+   ===================================================================== */
+const CONFIG = {
+  WAITLIST_ENDPOINT: "https://formsubmit.co/ajax/mformoiz@gmail.com",
+  TIKTOK_PIXEL_ID: "",
+  PUBLIC_PAGE_URL: "",
+  PDF_URL: "saudi-top-50-calories-ar.pdf"
 };
 
-(function(){
-  const html = document.documentElement;
-  const STORE_KEY = "mizan_leads_v1";
+(function () {
+  "use strict";
 
-  /* ---------- iPhone mockups (bilingual markup) ---------- */
-  const t = (ar,en) => '<span class="ar">'+ar+'</span><span class="en">'+en+'</span>';
-  const status = '<div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>';
-  const mocks = {
-    scanner: status + '<div class="app">' +
-      '<div class="apptitle"><span>'+t('مسح الباركود','Scan Barcode')+'</span><span class="badge badge-green">'+t('مجاني للأبد','Free Forever')+'</span></div>' +
-      '<div class="camera"><div class="yog"><div class="lid"></div><b>'+t('المراعي','Almarai')+'</b><small>'+t('زبادي يوناني','Greek Yoghurt')+'</small><div class="barcode"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="scanframe"><span></span></div><div class="laser"></div></div>' +
-      '<div class="result"><div class="top"><div><div class="name">'+t('المراعي زبادي يوناني','Almarai Greek Yoghurt')+'</div><div class="meta">'+t('١٥٠ جم • حصة واحدة','150 g • 1 serving')+'</div></div><span class="badge badge-mint">'+t('✓ تم المسح','✓ Scanned')+'</span></div>' +
-      '<div class="macros"><div><b>'+t('١٥','15')+'</b><small>'+t('بروتين','Protein')+'</small></div><div><b>'+t('١٣٠','130')+'</b><small>'+t('سعرة','kcal')+'</small></div><div><b>'+t('٦','6')+'</b><small>'+t('كارب','Carbs')+'</small></div><div><b>'+t('٥','5')+'</b><small>'+t('دهون','Fat')+'</small></div></div></div>' +
-      '<div class="addbtn">'+t('+ أضف للغداء','+ Add to lunch')+'</div></div>',
-    search: status + '<div class="app">' +
-      '<div class="apptitle"><span>'+t('بحث عن طعام','Food Search')+'</span><span class="badge badge-mint">'+t('موثّق','Verified')+'</span></div>' +
-      '<div class="searchbox">⌕ <span>'+t('كبسة، البيك، الطازج…','Kabsa, Al Baik, Al Tazaj…')+'</span></div>' +
-      '<div class="chips"><span class="chip on">'+t('الكل','All')+'</span><span class="chip">'+t('أكل سعودي','Saudi')+'</span><span class="chip">'+t('مطاعم','Restaurants')+'</span><span class="chip">'+t('خليجي','Gulf')+'</span></div>' +
-      food('كبسة دجاج','Chicken Kabsa','طبق (٣٥٠ جم)','1 plate (350 g)','٥٢٠','520','٣٨','38','وصفة موزونة','Weighed recipe') +
-      food('البيك — مسحب دجاج','Al Baik — Chicken Nuggets','١٠ قطع','10 pieces','٤٨٠','480','٣٢','32','معلومات المطعم الغذائية','Restaurant nutrition info') +
-      food('الطازج — دجاج مشوي','Al Tazaj — Grilled Chicken','نصف دجاجة','Half chicken','٤٣٠','430','٥٨','58','معلومات المطعم الغذائية','Restaurant nutrition info') +
-      food('ماما نورة — فطيرة جبن','Mama Noura — Cheese Fateera','فطيرة واحدة','1 fateera','٤٦٠','460','١٨','18','محسوبة من المكونات','Calculated from ingredients') +
-      '</div>',
-    dash: status + '<div class="app">' +
-      '<div class="apptitle"><span>'+t('اليوم','Today')+'</span><span class="badge badge-dark">'+t('بدون إعلانات • iCloud خاص','No Ads • Private iCloud')+'</span></div>' +
-      '<div class="rings"><div class="ringwrap"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e2e8f0" stroke-width="9"/><circle cx="60" cy="60" r="52" fill="none" stroke="#059669" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="98"/><circle cx="60" cy="60" r="40" fill="none" stroke="#e2e8f0" stroke-width="9"/><circle cx="60" cy="60" r="40" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="70"/></svg><div class="ringcenter"><b>'+t('١٬٤٢٠','1,420')+'</b><small>'+t('سعرة متبقية','kcal left')+'</small></div></div>' +
-      '<div class="legend"><div><i style="background:#059669"></i>'+t('السعرات','Calories')+'<b>'+t('٧٠٪','70%')+'</b></div><div><i style="background:#34d399"></i>'+t('البروتين','Protein')+'<b>'+t('١١٨ جم','118 g')+'</b></div><div><i style="background:#cbd5e1"></i>'+t('الهدف','Goal')+'<b>'+t('١٦٠ جم','160 g')+'</b></div></div></div>' +
-      '<div class="copybtn">⧉ '+t('نسخ وجبات أمس','Copy Yesterday')+'</div>' +
-      meal('🍳','الفطور','Breakfast','بيض وشوفان','Eggs &amp; oats','٤١٠','410') +
-      meal('🍗','الغداء','Lunch','كبسة دجاج','Chicken kabsa','٥٢٠','520') +
-      meal('🥤','سناك','Snack','زبادي يوناني','Greek yoghurt','١٣٠','130') +
-      '<div class="tabbar"><span class="on">'+t('اليوم','Today')+'</span><span>'+t('بحث','Search')+'</span><span style="color:#059669;font-size:16px;line-height:1">⊕</span><span>'+t('التقدم','Progress')+'</span><span>'+t('حسابي','Me')+'</span></div>' +
-      '</div>'
-  };
-  function food(ar,en,par,pen,kar,ken,par2,pen2,sar,sen){
-    return '<div class="food"><div class="row1"><span class="fname">'+t(ar,en)+'</span><span class="verified">✓ '+t('موثّق','Verified Source')+'</span></div>' +
-      '<div class="portion">'+t(par,pen)+'</div><div class="mrow"><span><b>'+t(kar,ken)+'</b> '+t('سعرة','kcal')+'</span><span><b>'+t(par2,pen2)+'</b> '+t('جم بروتين','g protein')+'</span></div>' +
-      '<div class="src">'+t('المصدر: ','Source: ')+t(sar,sen)+'</div></div>';
-  }
-  function meal(emoji,ar,en,dar,den,kar,ken){
-    return '<div class="meal"><div><b>'+emoji+' '+t(ar,en)+'</b><small>'+t(dar,den)+'</small></div><span class="kc">'+t(kar,ken)+' '+t('سعرة','kcal')+'</span></div>';
-  }
-  document.querySelectorAll('[data-mock]').forEach(el => {
-    el.innerHTML = '<div class="island"></div><div class="screen">' + mocks[el.dataset.mock] + '</div>';
-  });
-  document.getElementById('heroPhone').innerHTML = '<div class="phone"><div class="island"></div><div class="screen">' + mocks.dash + '</div></div>';
-
-  /* ---------- Language toggle ---------- */
-  const toggle = document.getElementById('langToggle');
-  function setLang(lang){
-    const en = lang === 'en';
-    html.lang = en ? 'en' : 'ar';
-    html.dir = en ? 'ltr' : 'rtl';
-    toggle.textContent = en ? 'العربية' : 'English';
-    toggle.setAttribute('aria-label', en ? 'التبديل إلى العربية' : 'Switch to English');
-    document.title = en ? 'Mizan — Calorie tracker for Saudi food' : 'ميزان — تطبيق حساب السعرات للأكل السعودي';
-    document.querySelectorAll('[data-ph-ar]').forEach(i => i.placeholder = en ? i.dataset.phEn : i.dataset.phAr);
-    const sel = document.getElementById('wLang'); if (sel && !sel.dataset.touched) sel.value = en ? 'en' : 'ar';
-    try { localStorage.setItem('mizan_lang', lang); } catch(e){}
-  }
-  let saved = null; try { saved = localStorage.getItem('mizan_lang'); } catch(e){}
-  setLang(saved === 'en' ? 'en' : 'ar');
-  document.getElementById('wLang').addEventListener('change', function(){ this.dataset.touched = '1'; });
-  toggle.addEventListener('click', () => setLang(html.lang === 'en' ? 'ar' : 'en'));
-  const isEn = () => html.lang === 'en';
-
-  /* ---------- Storage ---------- */
-  function load(){ try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch(e){ return []; } }
-  function save(list){ try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); } catch(e){} }
-  function refreshCounts(){
-    const list = load();
-    document.getElementById('waitCount').textContent = list.filter(x => x.type === 'waitlist').length;
-  }
-  refreshCounts();
-
-  /* ---------- Validation ---------- */
-  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  const normalizeDigits = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
-  function validContact(v){
-    v = normalizeDigits(v.trim());
-    if (v.includes('@')) return emailRe.test(v);
-    const digits = v.replace(/[\s\-()+ ]/g,'');
-    return /^\d{9,15}$/.test(digits);
-  }
-  const MSG = {
-    contact: ['اكتب إيميل صحيح أو رقم واتساب صحيح.','Please enter a valid email or WhatsApp number.'],
-    name: ['اكتب اسمك من فضلك.','Please enter your name.']
-  };
-
-  /* Answer labels (stable keys -> [Arabic, English]) for the WhatsApp message */
-  const LABELS = {
-    currentApp: { myfitnesspal:['MyFitnessPal','MyFitnessPal'], kilo:['كيلو (Kilo)','Kilo'], calo_meal_plan:['كالو أو اشتراك وجبات','Calo / meal plan'], none_gave_up:['ما أستخدم (وقفت)','None (gave up)'], other:['غير ذلك','Other'] },
-    topFeature: { photo_calorie_logging:['تصوير الوجبة لحساب السعرات','Snap a photo for calories'], sugar_spike_alerts:['تنبيهات ارتفاع السكر التقديرية','Estimated sugar-spike alerts'], free_barcode_scanner:['سكانر باركود مجاني','Free barcode scanner'], saudi_gulf_food_accuracy:['دقة سعرات الأكل والمطاعم السعودية','Accurate Saudi & Gulf food macros'], fast_2tap_arabic_logging:['تسجيل عربي سريع بضغطتين','Fast 2-tap Arabic logging'], no_ads_private_icloud:['بدون إعلانات وخصوصية iCloud','No ads & private iCloud'] },
-    willingnessToPay: { yes_definitely:['نعم أكيد','Yes, definitely'], maybe_after_free_trial:['ممكن بعد تجربة مجانية','Maybe after a free trial'], free_only:['مجاني فقط','Free only'] }
-  };
-
-  /* ---------- WhatsApp button ---------- */
-  function waLink(type, data){
-    const num = String(MIZAN_CONFIG.whatsappNumber || '').replace(/\D/g,'');
-    if (!num) return null;
-    const en = isEn();
-    const lbl = k => (LABELS[k] && LABELS[k][data[k]]) ? LABELS[k][data[k]][en ? 1 : 0] : (en ? 'Not answered' : 'لم تتم الإجابة');
-    const msg = en
-      ? 'Hi, I joined the Mizan free TestFlight waitlist.' + (data.name ? ' Name: ' + data.name : '') + ' — Contact: ' + data.contact
-        + '\nCurrent app: ' + lbl('currentApp') + '\nMost important feature: ' + lbl('topFeature') + '\nWould pay SAR 79/year: ' + lbl('willingnessToPay')
-      : 'مرحباً، انضممت لقائمة الانتظار المجانية في ميزان (TestFlight).' + (data.name ? ' الاسم: ' + data.name : '') + ' — التواصل: ' + data.contact
-        + '\nالتطبيق الحالي: ' + lbl('currentApp') + '\nأهم ميزة: ' + lbl('topFeature') + '\nالدفع ٧٩ ريال/سنة: ' + lbl('willingnessToPay');
-    return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
-  }
-
-  async function send(entry){
-    if (!MIZAN_CONFIG.formEndpoint) return;
-    try {
-      await fetch(MIZAN_CONFIG.formEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(entry)
-      });
-    } catch (e) { /* keep local copy; never block the confirmation */ }
-  }
-
-  function handle(formId, errId, confirmId, type){
-    const form = document.getElementById(formId);
-    form.addEventListener('submit', function(ev){
-      ev.preventDefault();
-      if (form.website && form.website.value) return; // spam bot
-      const err = document.getElementById(errId);
-      const name = form.name.value.trim();
-      const contactEl = form.contact;
-      const contact = normalizeDigits(contactEl.value.trim());
-      contactEl.classList.remove('invalid'); form.name.classList.remove('invalid');
-      err.textContent = '';
-      const answers = {};
-      let firstMissing = null;
-      ['currentApp','topFeature','willingnessToPay'].forEach(k => {
-        const fs = form.querySelector('fieldset[data-name="' + k + '"]');
-        fs.classList.remove('invalid');
-        const picked = form.querySelector('input[name="' + k + '"]:checked');
-        answers[k] = picked ? picked.value : '';
-        if (!picked && !firstMissing) firstMissing = fs;
-      });
-      if (firstMissing) {
-        err.textContent = isEn() ? 'Please answer the 3 quick questions.' : 'جاوب على الأسئلة الثلاثة السريعة من فضلك.';
-        firstMissing.classList.add('invalid');
-        firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
-      if (!validContact(contact)) { err.textContent = MSG.contact[isEn()?1:0]; contactEl.classList.add('invalid'); contactEl.focus(); return; }
-      const entry = {
-        type, name, contact,
-        currentApp: answers.currentApp,
-        topFeature: answers.topFeature,
-        willingnessToPay: answers.willingnessToPay,
-        language: form.language ? form.language.value : html.lang,
-        pageLanguage: html.lang,
-        source: 'mizan-waitlist-pages',
-        submittedAt: new Date().toISOString()
+  /* ---------- TikTok Pixel (يُحمّل فقط إذا تم ضبط المعرّف) ---------- */
+  if (CONFIG.TIKTOK_PIXEL_ID) {
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || [];
+      ttq.methods = ["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"];
+      ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } };
+      for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+      ttq.instance = function (t) { for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]); return e };
+      ttq.load = function (e, n) {
+        var r = "https://analytics.tiktok.com/i18n/pixel/events.js", o = n && n.partner;
+        ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = r;
+        ttq._t = ttq._t || {}; ttq._t[e] = +new Date; ttq._o = ttq._o || {}; ttq._o[e] = n || {};
+        var s = d.createElement("script"); s.type = "text/javascript"; s.async = !0; s.src = r + "?sdkid=" + e + "&lib=" + t;
+        var a = d.getElementsByTagName("script")[0]; a.parentNode.insertBefore(s, a);
       };
-      const list = load(); list.push(entry); save(list);
-      refreshCounts();
-      send(entry);
-      const confirm = document.getElementById(confirmId);
-      const wa = confirm.querySelector('.wa-btn');
-      const link = waLink(type, entry);
-      if (link) { wa.href = link; wa.style.display = 'inline-flex'; } else { wa.style.display = 'none'; }
-      form.style.display = 'none';
-      confirm.classList.add('show');
-      confirm.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
+      ttq.load(CONFIG.TIKTOK_PIXEL_ID);
+      ttq.page();
+    }(window, document, "ttq");
   }
-  handle('waitForm','wErr','wConfirm','waitlist');
+  function ttTrack(event, props) {
+    try { if (CONFIG.TIKTOK_PIXEL_ID && window.ttq && typeof window.ttq.track === "function") window.ttq.track(event, props || {}); } catch (e) {}
+  }
+
+  /* ---------- عناصر الصفحة ---------- */
+  var form = document.getElementById("waitlistForm");
+  var emailInput = document.getElementById("email");
+  var errBox = document.getElementById("formErr");
+  var submitBtn = document.getElementById("submitBtn");
+  var card = document.getElementById("signupCard");
+  var thanks = document.getElementById("thanks");
+  var downloadBtn = document.getElementById("downloadBtn");
+  var waShare = document.getElementById("waShare");
+
+  downloadBtn.href = CONFIG.PDF_URL;
+
+  var shareUrl = CONFIG.PUBLIC_PAGE_URL || (location.protocol.indexOf("http") === 0 ? location.href.split("#")[0] : "");
+  var shareText = "لقيت تطبيق سعرات عربي للأكلات السعودية، وفيه دليل مجاني لسعرات أهم ٥٠ أكلة سعودية. سجّل في قائمة الانتظار:" + (shareUrl ? " " + shareUrl : "");
+  waShare.href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+
+  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+
+  function showThanks() {
+    card.classList.add("done");
+    thanks.classList.add("show");
+    try { card.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+  }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    errBox.textContent = "";
+    var email = (emailInput.value || "").trim();
+    if (!validEmail(email)) {
+      errBox.textContent = "فضلاً اكتب بريد إلكتروني صحيح.";
+      emailInput.focus();
+      return;
+    }
+    // حقل مخفي لمقاومة السبام الآلي
+    if (form.company && form.company.value) { showThanks(); return; }
+
+    submitBtn.disabled = true;
+    var original = submitBtn.textContent;
+    submitBtn.textContent = "جارٍ التسجيل…";
+
+    var sent = true;
+    if (CONFIG.WAITLIST_ENDPOINT) {
+      try {
+        var res = await fetch(CONFIG.WAITLIST_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ email: email, source: "waitlist-ar", page: location.href, ts: new Date().toISOString(), _subject: "Kalori SA waitlist signup", _template: "table", _captcha: "false" })
+        });
+        var data = {};
+          try { data = await res.json(); } catch (parseErr) { data = {}; }
+          sent = res.ok && (data.success === true || data.success === "true");
+      } catch (err) { sent = false; }
+    } else {
+      try { localStorage.setItem("waitlist_preview_email", email); } catch (e2) {}
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = original;
+
+    if (!sent) {
+      errBox.textContent = "صار خطأ بسيط في الإرسال، جرّب مرة ثانية بعد لحظات.";
+      return;
+    }
+    ttTrack("CompleteRegistration", { content_name: "Waitlist signup" });
+    showThanks();
+  });
 })();
 </script>
 </body>
