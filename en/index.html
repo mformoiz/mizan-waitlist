@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kalori SA — Waitlist | Count your calories in Arabic</title>
 <meta name="description" content="An Arabic-first iPhone app for calories and macros, with sourced Saudi dishes and restaurants. Join the waitlist and get the Top 50 Saudi dishes calorie guide free.">
-<meta property="og:title" content="كالوري السعودية — Kalori SA — قائمة الانتظار">
+<meta property="og:title" content="Kalori SA — Waitlist">
 <meta property="og:description" content="Join and get the Top 50 Saudi dishes calorie guide free. 7-day free trial, no ads.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -183,7 +183,7 @@ footer .disc{max-width:760px;margin:0 auto 8px}
         <div class="ok" aria-hidden="true">✓</div>
         <h2>You're on the list, thank you</h2>
         <p style="font-size:14.5px;color:#3A4250">Your gift is ready to download:</p>
-        <a class="btn btn-primary dl" id="downloadBtn" href="../saudi-top-50-calories-en.pdf" download="saudi-top-50-calories-en.pdf">Download the Top 50 Saudi dishes guide (PDF)</a>
+        <a target="_blank" rel="noopener" class="btn btn-primary dl" id="downloadBtn" href="../saudi-top-50-calories-en.pdf" download="saudi-top-50-calories-en.pdf">Download the Top 50 Saudi dishes guide (PDF)</a>
 
         <div class="founding" id="foundingCard">
           <h3>Founding 50 launch price</h3>
@@ -312,7 +312,7 @@ footer .disc{max-width:760px;margin:0 auto 8px}
    PUBLIC_PAGE_URL       : رابط الصفحة المنشور (يُستخدم في مشاركة واتساب). فارغ = رابط الصفحة الحالي.
    ===================================================================== */
 const CONFIG = {
-  WAITLIST_ENDPOINT: "https://formsubmit.co/ajax/mformoiz@gmail.com",
+  WAITLIST_ENDPOINT: "/api/waitlist",
   TIKTOK_PIXEL_ID: "",
   PUBLIC_PAGE_URL: "",
   PDF_URL: "../saudi-top-50-calories-en.pdf"
@@ -357,7 +357,7 @@ const CONFIG = {
   downloadBtn.href = CONFIG.PDF_URL;
 
   var shareUrl = CONFIG.PUBLIC_PAGE_URL || (location.protocol.indexOf("http") === 0 ? location.href.split("#")[0] : "");
-  var shareText = "لقيت تطبيق سعرات عربي للأكلات السعودية، وفيه دليل مجاني لسعرات أهم ٥٠ أكلة سعودية. سجّل في قائمة الانتظار:" + (shareUrl ? " " + shareUrl : "");
+  var shareText = "I found an Arabic calorie app for Saudi dishes, with a free calorie guide to the Top 50 Saudi dishes. Join the waitlist:" + (shareUrl ? " " + shareUrl : "");
   waShare.href = "https://wa.me/?text=" + encodeURIComponent(shareText);
 
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
@@ -373,16 +373,16 @@ const CONFIG = {
     errBox.textContent = "";
     var email = (emailInput.value || "").trim();
     if (!validEmail(email)) {
-      errBox.textContent = "فضلاً اكتب بريد إلكتروني صحيح.";
+      errBox.textContent = "Please enter a valid email address.";
       emailInput.focus();
       return;
     }
-    // حقل مخفي لمقاومة السبام الآلي
+    // Hidden honeypot field against automated spam
     if (form.company && form.company.value) { showThanks(); return; }
 
     submitBtn.disabled = true;
     var original = submitBtn.textContent;
-    submitBtn.textContent = "جارٍ التسجيل…";
+    submitBtn.textContent = "Submitting…";
 
     var sent = true;
     if (CONFIG.WAITLIST_ENDPOINT) {
@@ -390,11 +390,19 @@ const CONFIG = {
         var res = await fetch(CONFIG.WAITLIST_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({ email: email, source: "waitlist-en", page: location.href, ts: new Date().toISOString(), _subject: "Kalori SA waitlist signup", _template: "table", _captcha: "false" })
+          body: JSON.stringify((function () {
+            var payload = { email: email, source: "waitlist-en", page: location.href, lang: "en", ts: new Date().toISOString() };
+            try {
+              var q = new URLSearchParams(window.location.search);
+              ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) { var v = q.get(k); if (v) payload[k] = v; });
+            } catch (qErr) {}
+            if (form.company && form.company.value) payload.company = form.company.value;
+            return payload;
+          })())
         });
         var data = {};
           try { data = await res.json(); } catch (parseErr) { data = {}; }
-          sent = res.ok && (data.success === true || data.success === "true");
+          sent = res.ok && (data.ok === true || data.success === true || data.success === "true");
       } catch (err) { sent = false; }
     } else {
       try { localStorage.setItem("waitlist_preview_email", email); } catch (e2) {}
@@ -404,7 +412,7 @@ const CONFIG = {
     submitBtn.textContent = original;
 
     if (!sent) {
-      errBox.textContent = "صار خطأ بسيط في الإرسال، جرّب مرة ثانية بعد لحظات.";
+      errBox.textContent = "Something went wrong while submitting. Please try again in a moment.";
       return;
     }
     ttTrack("CompleteRegistration", { content_name: "Waitlist signup" });
