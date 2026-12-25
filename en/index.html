@@ -107,6 +107,10 @@ p.sub{text-align:center;color:var(--muted);margin-top:4px;font-size:15px}
 .tier .price{font-size:28px;font-weight:800;color:var(--ink);margin-top:6px;line-height:1.3}
 .tier .price small{font-size:14px;color:var(--muted);font-weight:700}
 .tier .was{font-size:14px;color:var(--muted);font-weight:600}
+.tier .old{font-size:15px;color:var(--muted);font-weight:600;text-decoration:line-through;margin-inline-start:6px}
+.tier .ladder{margin-top:8px;font-size:13.5px;color:#3A4250;line-height:1.5}
+.tier .ladder div{margin-top:3px}
+.tier .ladder b{color:var(--green-d)}
 .tier ul{list-style:none;margin:14px 0 16px}
 .tier li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px;display:flex;gap:8px}
 .tier li:before{content:"✓";color:var(--green);font-weight:800;flex:none}
@@ -182,8 +186,8 @@ footer .disc{max-width:760px;margin:0 auto 8px}
         <a class="btn btn-primary dl" id="downloadBtn" href="../saudi-top-50-calories-en.pdf" download="saudi-top-50-calories-en.pdf">Download the Top 50 Saudi dishes guide (PDF)</a>
 
         <div class="founding" id="foundingCard">
-          <h3>Founding membership is free</h3>
-          <p>Joining the waitlist is enough. After the app launches, we'll email you the code <b>FOUNDER50</b>. Use it inside the app to subscribe to <b>Gold at SAR 29/year</b>. The code is for the first 50 Gold subscribers.</p>
+          <h3>Founding 50 launch price</h3>
+          <p>Joining the waitlist is free. The Founding 50 launch offer is for the <b>first 750 signups</b>: <b>Gold at SAR 29/year</b> (was SAR 49/year) with the Gold-only Apple Offer Code <b>FOUNDER50</b>, and <b>Platinum at SAR 59/year</b> (was SAR 89/year). After 750 signups, Gold is SAR 39/year (was SAR 59/year) and Platinum is SAR 89/year at full price.</p>
           <small>There's no payment now. Joining the waitlist is free.</small>
         </div>
 
@@ -239,8 +243,13 @@ footer .disc{max-width:760px;margin:0 auto 8px}
       <div class="tier gold">
         <span class="tag">Most popular</span>
         <h3>Gold</h3>
-        <div class="price">SAR 29<small> / year</small></div>
-        <div class="was">Everything in Silver, plus:</div>
+        <div class="price">SAR 29<small> / year</small><span class="old">SAR 49</span></div>
+        <div class="was">Founding 50 launch price · first 750 signups</div>
+        <div class="ladder">
+          <div>First 750 signups: <b>SAR 29/year</b> (was SAR 49/year), Apple Offer Code <b>FOUNDER50</b></div>
+          <div>After 750 signups: <b>SAR 39/year</b> (was SAR 59/year)</div>
+        </div>
+        <div class="was" style="margin-top:10px">Everything in Silver, plus:</div>
         <ul>
           <li>Unlimited barcode scanning</li>
           <li>Sourced Saudi dishes and restaurants</li>
@@ -254,8 +263,13 @@ footer .disc{max-width:760px;margin:0 auto 8px}
       <div class="tier pro">
         <span class="tag">Most complete</span>
         <h3>Platinum</h3>
-        <div class="price">SAR 79<small> / year</small></div>
-        <div class="was">Everything in Gold, plus:</div>
+        <div class="price">SAR 59<small> / year</small><span class="old">SAR 89</span></div>
+        <div class="was">Founding 50 launch price · first 750 signups</div>
+        <div class="ladder">
+          <div>First 750 signups: <b>SAR 59/year</b> (was SAR 89/year)</div>
+          <div>After 750 signups: <b>SAR 89/year</b> (full price, no discount)</div>
+        </div>
+        <div class="was" style="margin-top:10px">Everything in Gold, plus:</div>
         <ul>
           <li>Log meals by voice and photo in Arabic</li>
           <li>Ramadan mode: balanced suhoor, iftar and hydration</li>
@@ -273,7 +287,7 @@ footer .disc{max-width:760px;margin:0 auto 8px}
     <h2 class="sec">Frequently asked questions</h2>
     <div class="faq">
       <details><summary>Is the app free?</summary><p>The app is paid, but you start with a 7-day free trial with no ads. The Top 50 Saudi dishes calorie guide is a free gift when you join the waitlist.</p></details>
-      <details><summary>How do I get the founding offer?</summary><p>Join the waitlist with your email for free. After the app launches, we'll send you the FOUNDER50 code. Use it inside the app to subscribe to Gold at SAR 29/year. The code is for the first 50 Gold subscribers, and payment is only inside the app through Apple.</p></details>
+      <details><summary>How do I get the founding offer?</summary><p>Join the waitlist with your email for free. The Founding 50 launch offer is for the first 750 signups: Gold at SAR 29/year (was SAR 49/year) with the Gold-only Apple Offer Code FOUNDER50, and Platinum at SAR 59/year (was SAR 89/year). After the app launches, we'll send you FOUNDER50 to use inside the app for Gold. After 750 signups, Gold is SAR 39/year (was SAR 59/year) and Platinum is SAR 89/year at full price, with no discount. Payment is only inside the app through Apple.</p></details>
       <details><summary>Where is my data stored?</summary><p>On your device only. We don't sell your data, and there are no ads.</p></details>
       <details><summary>Are the guide's numbers accurate?</summary><p>They are reference estimates based on USDA FoodData Central and Gulf nutrition tables. Actual portions can differ with the amount of oil and the cooking method.</p></details>
     </div>

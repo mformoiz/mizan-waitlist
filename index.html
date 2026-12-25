@@ -116,6 +116,10 @@ p.sub{text-align:center;color:var(--muted);margin-top:4px;font-size:15px}
 .tier .price{font-size:28px;font-weight:800;color:var(--ink);margin-top:6px;line-height:1.3}
 .tier .price small{font-size:14px;color:var(--muted);font-weight:700}
 .tier .was{font-size:14px;color:var(--muted);font-weight:600}
+.tier .old{font-size:15px;color:var(--muted);font-weight:600;text-decoration:line-through;margin-inline-start:6px}
+.tier .ladder{margin-top:8px;font-size:13.5px;color:#3A4250;line-height:1.5}
+.tier .ladder div{margin-top:3px}
+.tier .ladder b{color:var(--green-d)}
 .tier ul{list-style:none;margin:14px 0 16px}
 .tier li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px;display:flex;gap:8px}
 .tier li:before{content:"✓";color:var(--green);font-weight:800;flex:none}
@@ -191,8 +195,8 @@ footer .disc{max-width:760px;margin:0 auto 8px}
         <a class="btn btn-primary dl" id="downloadBtn" href="saudi-top-50-calories-ar.pdf" download="saudi-top-50-calories-ar.pdf">تحميل دليل أهم ٥٠ أكلة سعودية (PDF)</a>
 
         <div class="founding" id="foundingCard">
-          <h3>عضوية المؤسسين مجانية</h3>
-          <p>تسجيلك في قائمة الانتظار يكفي. بعد إطلاق التطبيق بنرسل لك على إيميلك رمز <b>FOUNDER50</b>، وتستخدمه داخل التطبيق للاشتراك في الباقة <b>الذهبية بـ ٢٩ ر.س/سنة</b>. الرمز لأول ٥٠ مشترك في الذهبية.</p>
+          <h3>سعر إطلاق المؤسسين</h3>
+          <p>التسجيل في قائمة الانتظار مجاني. عرض إطلاق المؤسسين لأول <b>٧٥٠ تسجيل</b>: <b>الذهبية بـ ٢٩ ر.س/سنة</b> (بدل ٤٩ ر.س/سنة) برمز العرض <b>FOUNDER50</b> الخاص بالباقة الذهبية فقط، و<b>البلاتينية بـ ٥٩ ر.س/سنة</b> (بدل ٨٩ ر.س/سنة). بعد ٧٥٠ تسجيل: الذهبية ٣٩ ر.س/سنة (بدل ٥٩ ر.س/سنة)، والبلاتينية ٨٩ ر.س/سنة بالسعر الكامل.</p>
           <small>ما فيه أي دفع الآن، والتسجيل في قائمة الانتظار مجاني.</small>
         </div>
 
@@ -248,8 +252,13 @@ footer .disc{max-width:760px;margin:0 auto 8px}
       <div class="tier gold">
         <span class="tag">الأكثر طلباً</span>
         <h3>الذهبية – Gold</h3>
-        <div class="price">٢٩ ر.س<small> / سنة</small></div>
-        <div class="was">كل مزايا الفضية، وبالإضافة:</div>
+        <div class="price">٢٩ ر.س<small> / سنة</small><span class="old">٤٩ ر.س</span></div>
+        <div class="was">سعر إطلاق المؤسسين · لأول ٧٥٠ تسجيل</div>
+        <div class="ladder">
+          <div>أول ٧٥٠ تسجيل: <b>٢٩ ر.س/سنة</b> (بدل ٤٩ ر.س/سنة)، برمز العرض <b>FOUNDER50</b></div>
+          <div>بعد ٧٥٠ تسجيل: <b>٣٩ ر.س/سنة</b> (بدل ٥٩ ر.س/سنة)</div>
+        </div>
+        <div class="was" style="margin-top:10px">كل مزايا الفضية، وبالإضافة:</div>
         <ul>
           <li>ماسح باركود بلا حدود</li>
           <li>أكلات ومطاعم سعودية موثّقة مع المصادر</li>
@@ -263,8 +272,13 @@ footer .disc{max-width:760px;margin:0 auto 8px}
       <div class="tier pro">
         <span class="tag">الأكثر شمولاً</span>
         <h3>البلاتينية – Platinum</h3>
-        <div class="price">٧٩ ر.س<small> / سنة</small></div>
-        <div class="was">كل مزايا الذهبية، وبالإضافة:</div>
+        <div class="price">٥٩ ر.س<small> / سنة</small><span class="old">٨٩ ر.س</span></div>
+        <div class="was">سعر إطلاق المؤسسين · لأول ٧٥٠ تسجيل</div>
+        <div class="ladder">
+          <div>أول ٧٥٠ تسجيل: <b>٥٩ ر.س/سنة</b> (بدل ٨٩ ر.س/سنة)</div>
+          <div>بعد ٧٥٠ تسجيل: <b>٨٩ ر.س/سنة</b> (السعر الكامل)</div>
+        </div>
+        <div class="was" style="margin-top:10px">كل مزايا الذهبية، وبالإضافة:</div>
         <ul>
           <li>تسجيل الوجبات بالصوت والصورة بالعربي</li>
           <li>وضع رمضان: تنظيم السحور والإفطار والترطيب بتوازن</li>
@@ -282,7 +296,7 @@ footer .disc{max-width:760px;margin:0 auto 8px}
     <h2 class="sec">أسئلة شائعة</h2>
     <div class="faq">
       <details><summary>هل التطبيق مجاني؟</summary><p>التطبيق مدفوع، لكن تبدأ بتجربة مجانية ٧ أيام بدون إعلانات. أما دليل سعرات أهم ٥٠ أكلة سعودية فهو هدية مجانية عند التسجيل في قائمة الانتظار.</p></details>
-      <details><summary>كيف أحصل على عرض المؤسسين؟</summary><p>سجّل إيميلك في قائمة الانتظار مجاناً. بعد إطلاق التطبيق بنرسل لك رمز FOUNDER50، وتستخدمه داخل التطبيق للاشتراك في الباقة الذهبية بـ ٢٩ ر.س/سنة. الرمز لأول ٥٠ مشترك في الذهبية، والدفع يكون داخل التطبيق عبر Apple فقط.</p></details>
+      <details><summary>كيف أحصل على عرض المؤسسين؟</summary><p>سجّل إيميلك في قائمة الانتظار مجاناً. عرض إطلاق المؤسسين لأول ٧٥٠ تسجيل: الذهبية بـ ٢٩ ر.س/سنة (بدل ٤٩ ر.س/سنة) برمز العرض FOUNDER50 الخاص بالباقة الذهبية فقط، والبلاتينية بـ ٥٩ ر.س/سنة (بدل ٨٩ ر.س/سنة). بعد إطلاق التطبيق بنرسل لك رمز FOUNDER50 وتستخدمه داخل التطبيق للذهبية. بعد ٧٥٠ تسجيل: الذهبية ٣٩ ر.س/سنة (بدل ٥٩ ر.س/سنة)، والبلاتينية ٨٩ ر.س/سنة بالسعر الكامل بدون خصم. الدفع يكون داخل التطبيق عبر Apple فقط.</p></details>
       <details><summary>وين تنحفظ بياناتي؟</summary><p>على جهازك فقط. ما نبيع بياناتك، وما فيه إعلانات.</p></details>
       <details><summary>هل الأرقام في الدليل دقيقة؟</summary><p>هي تقديرات مرجعية مبنية على USDA FoodData Central وجداول التغذية الخليجية، وقد تختلف الحصص الفعلية حسب كمية الزيت وطريقة الطبخ.</p></details>
     </div>
