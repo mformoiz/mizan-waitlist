@@ -156,6 +156,31 @@ footer .disc{max-width:760px;margin:0 auto 8px}
 .sar{display:inline-block;height:.95em;width:auto;aspect-ratio:1124.14/1256.39;vertical-align:-0.1em;fill:currentColor}
 .sar-amt{white-space:nowrap;unicode-bidi:isolate}
 .sar-amt .sar{margin-inline-end:.22em}
+
+.showcase{padding:38px 0 18px}
+.showcase-sub{text-align:center;color:var(--muted);font-size:15px;margin:-10px auto 26px;max-width:560px}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}
+.phone-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.phone-frame{width:100%;max-width:236px;padding:7px;border-radius:36px;background:linear-gradient(145deg,#252A31 0%,#14171B 55%,#1F242A 100%);box-shadow:0 18px 36px rgba(14,90,67,.14),0 4px 12px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.14);transition:transform .22s ease,box-shadow .22s ease}
+.phone-frame:hover{transform:translateY(-4px);box-shadow:0 24px 44px rgba(14,90,67,.18),0 6px 16px rgba(0,0,0,.2),inset 0 0 0 1px rgba(255,255,255,.2)}
+.phone-screen{border-radius:29px;overflow:hidden;background:#F7F4EE;aspect-ratio:720/1564;display:block}
+.phone-screen img{width:100%;height:100%;display:block;object-fit:cover}
+.phone-cap h3{font-size:15.5px;color:var(--green-d);font-weight:800;line-height:1.35;margin-bottom:2px}
+.phone-cap p{font-size:13px;color:var(--muted);line-height:1.5;max-width:220px;margin:0 auto}
+.swipe-hint{display:none;text-align:center;font-size:12.5px;color:var(--muted);margin-top:2px;font-weight:600}
+@media(max-width:920px){
+  .phones{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+  .phone-frame{max-width:248px}
+}
+@media(max-width:600px){
+  .showcase{padding:28px 0 12px}
+  .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:14px;padding:6px 4px 14px;margin:0 -18px;padding-inline:18px;scrollbar-width:none}
+  .phones::-webkit-scrollbar{display:none}
+  .phone-card{flex:0 0 72%;max-width:254px;scroll-snap-align:center}
+  .phone-frame{max-width:100%;border-radius:34px;padding:6px}
+  .phone-screen{border-radius:28px}
+  .swipe-hint{display:block}
+}
 </style>
 </head>
 <body>
@@ -217,6 +242,58 @@ footer .disc{max-width:760px;margin:0 auto 8px}
     <span>بدون حساب إجباري</span>
     <span>أسعار واضحة من البداية</span>
   </div>
+
+  <section class="showcase" id="screens">
+    <h2 class="sec">نظرة داخل التطبيق</h2>
+    <p class="showcase-sub">لقطات حقيقية من تطبيق كالوري السعودية على آيفون (إصدار 0.6.0)</p>
+    <div class="phones" role="region" aria-label="لقطات من تطبيق كالوري السعودية">
+      <figure class="phone-card">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <img src="assets/screenshots/ar-1-today.webp" alt="لوحة اليوم في تطبيق كالوري السعودية مع حلقات السعرات والماكروز ومتابعة الماء" width="720" height="1564" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption class="phone-cap">
+          <h3>لوحة اليوم</h3>
+          <p>حلقات السعرات والماكروز، متابعة الماء، وسلسلة أيامك.</p>
+        </figcaption>
+      </figure>
+      <figure class="phone-card">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <img src="assets/screenshots/ar-2-smart.webp" alt="شاشة التقدير الذكي مع كبسة دجاج ولبن وتمرات وخيار صحّح النتيجة" width="720" height="1564" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption class="phone-cap">
+          <h3>تقدير ذكي بالـ AI</h3>
+          <p>صوّر أو تكلّم أو اكتب، وعدّل النتيجة قبل التسجيل.</p>
+        </figcaption>
+      </figure>
+      <figure class="phone-card">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <img src="assets/screenshots/ar-3-search.webp" alt="بحث الأكلات السعودية والخليجية مع شارة المرجع السعودي الموثّق" width="720" height="1564" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption class="phone-cap">
+          <h3>بحث أكلات سعودية</h3>
+          <p>١٥٤ طبقاً موثّقاً بمصدره من الكبسة والمندي للعالمي.</p>
+        </figcaption>
+      </figure>
+      <figure class="phone-card">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <img src="assets/screenshots/ar-4-coach.webp" alt="المدرب الذكي يعرض خطة يوم حلال كاملة مع زر التبديل والتسجيل" width="720" height="1564" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption class="phone-cap">
+          <h3>المدرب الذكي</h3>
+          <p>خطة يوم حلال كاملة مع تبديل وتسجيل بضغطة واحدة.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="swipe-hint">اسحب لاستعراض الشاشات ←</p>
+  </section>
 
   <section class="block">
     <h2 class="sec">ثلاث خطوات بس… وخلاص</h2>

@@ -147,6 +147,31 @@ footer .disc{max-width:760px;margin:0 auto 8px}
 .sar{display:inline-block;height:.95em;width:auto;aspect-ratio:1124.14/1256.39;vertical-align:-0.1em;fill:currentColor}
 .sar-amt{white-space:nowrap;unicode-bidi:isolate}
 .sar-amt .sar{margin-inline-end:.22em}
+
+.showcase{padding:38px 0 18px}
+.showcase-sub{text-align:center;color:var(--muted);font-size:15px;margin:-10px auto 26px;max-width:560px}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}
+.phone-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.phone-frame{width:100%;max-width:236px;padding:7px;border-radius:36px;background:linear-gradient(145deg,#252A31 0%,#14171B 55%,#1F242A 100%);box-shadow:0 18px 36px rgba(14,90,67,.14),0 4px 12px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.14);transition:transform .22s ease,box-shadow .22s ease}
+.phone-frame:hover{transform:translateY(-4px);box-shadow:0 24px 44px rgba(14,90,67,.18),0 6px 16px rgba(0,0,0,.2),inset 0 0 0 1px rgba(255,255,255,.2)}
+.phone-screen{border-radius:29px;overflow:hidden;background:#F7F4EE;aspect-ratio:720/1564;display:block}
+.phone-screen img{width:100%;height:100%;display:block;object-fit:cover}
+.phone-cap h3{font-size:15.5px;color:var(--green-d);font-weight:800;line-height:1.35;margin-bottom:2px}
+.phone-cap p{font-size:13px;color:var(--muted);line-height:1.5;max-width:220px;margin:0 auto}
+.swipe-hint{display:none;text-align:center;font-size:12.5px;color:var(--muted);margin-top:2px;font-weight:600}
+@media(max-width:920px){
+  .phones{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+  .phone-frame{max-width:248px}
+}
+@media(max-width:600px){
+  .showcase{padding:28px 0 12px}
+  .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:14px;padding:6px 4px 14px;margin:0 -18px;padding-inline:18px;scrollbar-width:none}
+  .phones::-webkit-scrollbar{display:none}
+  .phone-card{flex:0 0 72%;max-width:254px;scroll-snap-align:center}
+  .phone-frame{max-width:100%;border-radius:34px;padding:6px}
+  .phone-screen{border-radius:28px}
+  .swipe-hint{display:block}
+}
 </style>
 </head>
 <body>
@@ -208,6 +233,58 @@ footer .disc{max-width:760px;margin:0 auto 8px}
     <span>No account required</span>
     <span>Clear prices from the start</span>
   </div>
+
+  <section class="showcase" id="screens">
+    <h2 class="sec">Inside Kalori SA</h2>
+    <p class="showcase-sub">Real iPhone screenshots from Kalori SA v0.6.0 — Saudi food, AI logging, and halal coaching.</p>
+    <div class="phones" role="region" aria-label="Kalori SA iPhone screenshots">
+      <figure class="phone-card">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <img src="../assets/screenshots/en-1-today.webp" alt="Kalori SA Today dashboard showing calorie and macro rings, water tracker, and 7-day streak" width="720" height="1564" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption class="phone-cap">
+          <h3>Today Dashboard</h3>
+          <p>Calorie &amp; macro rings, water tracker, and daily streak.</p>
+        </figcaption>
+      </figure>
+      <figure class="phone-card">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <img src="../assets/screenshots/en-2-smart.webp" alt="Smart AI meal logging screen with Chicken Kabsa, laban, Sukkari dates, and Fix results chips" width="720" height="1564" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption class="phone-cap">
+          <h3>Smart AI Logging</h3>
+          <p>Snap, speak, or type — refine with Fix results &amp; log.</p>
+        </figcaption>
+      </figure>
+      <figure class="phone-card">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <img src="../assets/screenshots/en-3-search.webp" alt="Foods and Recipes search showing 154 verified Saudi, Gulf, and international halal dishes" width="720" height="1564" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption class="phone-cap">
+          <h3>Saudi Food Search</h3>
+          <p>154 verified halal dishes from Kabsa to everyday staples.</p>
+        </figcaption>
+      </figure>
+      <figure class="phone-card">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <img src="../assets/screenshots/en-4-coach.webp" alt="Smart Coach showing daily protein gap, 30-day favourites, and full-day halal meal plan with Swap and Log buttons" width="720" height="1564" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption class="phone-cap">
+          <h3>Smart Coach</h3>
+          <p>Full-day halal meal plan with 1-tap Swap and Log.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="swipe-hint">Swipe to explore screens →</p>
+  </section>
 
   <section class="block">
     <h2 class="sec">Just three steps</h2>
