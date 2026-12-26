@@ -530,5 +530,141 @@ const CONFIG = {
   });
 })();
 </script>
+<script>
+/* Kalori SA engagement tracker: anonymous time-on-page, scroll depth and on-page clicks.
+   No cookies, no storage, no personal data; a random id lives only for this page view. */
+(function () {
+  try {
+    var path = location.pathname;
+    var isEn = path === "/en" || path === "/en/";
+    if (!isEn && path !== "/") return;
+    if (!isEn) {
+      /* The Arabic page auto-redirects non-Arabic devices to /en/; don't record that bounce. */
+      var saved = null;
+      try { saved = localStorage.getItem("kalorisa_lang"); } catch (e0) {}
+      if (saved !== "ar") {
+        if (saved === "en") return;
+        var langs = [];
+        try { langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""]; } catch (e1) {}
+        if (String(langs[0] || "").toLowerCase().indexOf("ar") !== 0) return;
+      }
+    }
+    var lang = isEn ? "en" : "ar";
+    var pagePath = isEn ? "/en/" : "/";
+    var sid = "";
+    try {
+      if (window.crypto && crypto.getRandomValues) {
+        var a = new Uint8Array(16); crypto.getRandomValues(a);
+        for (var i = 0; i < a.length; i++) sid += (a[i] + 256).toString(16).slice(1);
+      }
+    } catch (e2) {}
+    if (!sid) sid = String(Date.now()) + Math.random().toString(36).slice(2, 12);
+
+    var now = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+    var visibleMs = 0;
+    var visibleSince = document.visibilityState === "visible" ? now() : null;
+    var maxScroll = 0, clicks = 0, ctaClicks = 0, emailFocused = 0, submitAttempted = 0;
+    var lastSent = "";
+
+    function dwell() {
+      var t = visibleMs + (visibleSince !== null ? now() - visibleSince : 0);
+      return Math.max(0, Math.min(1800000, Math.round(t)));
+    }
+    function measureScroll() {
+      try {
+        var doc = document.documentElement, body = document.body;
+        var top = window.pageYOffset || doc.scrollTop || (body && body.scrollTop) || 0;
+        var h = Math.max(doc.scrollHeight, body ? body.scrollHeight : 0);
+        var vh = window.innerHeight || doc.clientHeight || 0;
+        var pct = h <= vh ? 100 : Math.round(((top + vh) / h) * 100);
+        pct = Math.max(0, Math.min(100, pct));
+        if (pct > maxScroll) maxScroll = pct;
+      } catch (e3) {}
+    }
+    function payload() {
+      measureScroll();
+      return JSON.stringify({
+        session_id: sid, lang: lang, path: pagePath,
+        dwell_ms: dwell(), max_scroll_pct: maxScroll,
+        total_clicks: clicks, cta_clicks: ctaClicks,
+        email_focused: emailFocused, submit_attempted: submitAttempted
+      });
+    }
+    function send(force) {
+      try {
+        var data = payload();
+        if (!force && data === lastSent) return;
+        lastSent = data;
+        var sent = false;
+        if (navigator.sendBeacon) {
+          try { sent = navigator.sendBeacon("/api/engagement", new Blob([data], { type: "text/plain;charset=UTF-8" })); } catch (e4) { sent = false; }
+        }
+        if (!sent && window.fetch) {
+          fetch("/api/engagement", { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: data })["catch"](function () {});
+        }
+      } catch (e5) {}
+    }
+
+    measureScroll();
+    window.addEventListener("scroll", measureScroll, { passive: true });
+    window.addEventListener("resize", measureScroll, { passive: true });
+
+    var INTERACTIVE = 'a, button, input, select, summary, [role="button"]';
+    document.addEventListener("click", function (ev) {
+      try {
+        var t = ev.target;
+        if (!t || !t.closest) return;
+        var el = t.closest(INTERACTIVE);
+        if (!el) return;
+        clicks++;
+        var tag = el.tagName.toLowerCase();
+        var href = tag === "a" ? (el.getAttribute("href") || "") : "";
+        var isCta = el.id === "submitBtn" ||
+          (tag === "button" && (el.getAttribute("type") || "submit").toLowerCase() === "submit" && !!el.closest("#waitlistForm")) ||
+          (tag === "input" && (el.getAttribute("type") || "").toLowerCase() === "submit") ||
+          /(^|\/)#join$/.test(href);
+        if (isCta) ctaClicks++;
+      } catch (e6) {}
+    }, true);
+
+    document.addEventListener("focusin", function (ev) {
+      try {
+        var t = ev.target;
+        if (t && t.tagName === "INPUT" && (t.id === "email" || (t.getAttribute("type") || "").toLowerCase() === "email")) emailFocused = 1;
+      } catch (e7) {}
+    }, true);
+
+    document.addEventListener("submit", function (ev) {
+      try {
+        var f = ev.target;
+        if (f && (f.id === "waitlistForm" || (f.querySelector && f.querySelector('input[type="email"]')))) {
+          submitAttempted = 1;
+          setTimeout(function () { send(true); }, 0);
+        }
+      } catch (e8) {}
+    }, true);
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") {
+        if (visibleSince !== null) { visibleMs += now() - visibleSince; visibleSince = null; }
+        send(false);
+      } else if (visibleSince === null) {
+        visibleSince = now();
+      }
+    });
+    window.addEventListener("pagehide", function () {
+      if (visibleSince !== null) { visibleMs += now() - visibleSince; visibleSince = null; }
+      send(false);
+    });
+
+    setTimeout(function () {
+      if (document.visibilityState === "visible") send(false);
+      setInterval(function () {
+        if (document.visibilityState === "visible") send(false);
+      }, 15000);
+    }, 5000);
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
