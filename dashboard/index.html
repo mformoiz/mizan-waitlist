@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0E5A43">
+<title>Kalori SA — Waitlist Dashboard (Private)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E5A43'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23F1CF8A' stroke-width='6' stroke-dasharray='85 28' transform='rotate(-90 32 32)'/%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous" defer></script>
+<style>
+:root{
+  --bg:#F7F4EE;
+  --card:#FFFFFF;
+  --green:#0E5A43;
+  --green-d:#0B5139;
+  --green-l:#E6F1EC;
+  --green-soft:rgba(14,90,67,0.12);
+  --gold:#B8862B;
+  --gold-d:#92681D;
+  --gold-l:#F1CF8A;
+  --gold-soft:rgba(184,134,43,0.14);
+  --cream:#FBF3E2;
+  --sand:#F1EBDF;
+  --ink:#1A202C;
+  --muted:#5B6472;
+  --line:#E4DED2;
+  --line-soft:#EFECE4;
+  --err:#B42318;
+  --err-bg:#FEF3F2;
+  --err-line:#FECDCA;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(15,23,42,0.04),0 6px 20px rgba(14,90,67,0.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  min-height:100dvh;
+  padding-bottom:env(safe-area-inset-bottom,16px);
+}
+.hidden{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* Shared brand emblem */
+.logo{
+  width:38px;height:38px;border-radius:11px;background:var(--green);
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  box-shadow:0 2px 6px rgba(14,90,67,0.22);
+}
+.logo svg{width:24px;height:24px;display:block}
+
+/* Lock screen */
+.lock-shell{
+  min-height:100dvh;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px 16px;
+}
+.lock-card{
+  width:100%;max-width:400px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:28px 24px 24px;
+  box-shadow:var(--shadow);
+}
+.lock-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.lock-head h1{font-size:19px;font-weight:750;color:var(--green-d);letter-spacing:-0.015em;line-height:1.2}
+.lock-head p{font-size:13px;color:var(--muted);margin-top:2px}
+.lock-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:650;color:var(--green-d);
+  background:var(--green-l);border:1px solid rgba(14,90,67,0.16);
+  border-radius:999px;padding:4px 10px;margin-bottom:14px;
+}
+.lock-copy{font-size:13.5px;color:var(--muted);margin-bottom:18px;line-height:1.55}
+.field-label{display:block;font-size:12.5px;font-weight:650;color:var(--ink);margin-bottom:6px}
+.key-row{position:relative;display:flex;align-items:center}
+.key-input{
+  width:100%;height:46px;
+  padding:0 64px 0 14px;
+  border:1.5px solid var(--line);border-radius:12px;
+  background:#FCFAF6;color:var(--ink);
+  font-size:15px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  outline:none;transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.key-input:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(14,90,67,0.12)}
+.toggle-vis{
+  position:absolute;right:8px;height:32px;padding:0 10px;
+  border:1px solid var(--line);border-radius:8px;
+  background:#fff;color:var(--muted);font-size:12px;font-weight:600;
+}
+.toggle-vis:hover{color:var(--ink);border-color:#CFC7B8}
+.btn-primary{
+  width:100%;height:46px;margin-top:14px;
+  border:none;border-radius:12px;
+  background:var(--green);color:#fff;
+  font-size:15px;font-weight:700;
+  transition:background .15s,transform .08s,opacity .15s;
+}
+.btn-primary:hover{background:var(--green-d)}
+.btn-primary:active{transform:scale(0.99)}
+.btn-primary:disabled{opacity:.65;cursor:default}
+.lock-err{
+  margin-top:12px;padding:10px 12px;border-radius:10px;
+  background:var(--err-bg);border:1px solid var(--err-line);
+  color:var(--err);font-size:13px;font-weight:550;line-height:1.4;
+}
+.lock-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--muted);text-align:center}
+
+/* Dashboard shell */
+.wrap{max-width:1040px;margin:0 auto;padding:14px 14px 40px}
+@media(min-width:640px){.wrap{padding:22px 22px 48px}}
+
+header.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;margin-bottom:12px;
+}
+.brand-row{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-title{display:flex;flex-direction:column;min-width:0}
+.brand-title .name-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand-title h1{font-size:17px;font-weight:760;color:var(--green-d);letter-spacing:-0.015em;line-height:1.2}
+.pill-private{
+  font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+  color:var(--green-d);background:var(--green-l);
+  border:1px solid rgba(14,90,67,0.18);border-radius:999px;padding:2px 8px;line-height:1.4;
+}
+.brand-title .sub{font-size:12px;color:var(--muted);margin-top:1px}
+.actions{display:flex;align-items:center;gap:8px;flex:none}
+.btn-ghost{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:36px;padding:0 12px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  font-size:13px;font-weight:650;white-space:nowrap;
+  transition:border-color .15s,background .15s;
+}
+.btn-ghost:hover{border-color:var(--green);background:var(--green-l);color:var(--green-d)}
+.btn-ghost:disabled{opacity:.6;cursor:default}
+.btn-lock{color:var(--muted)}
+.btn-lock:hover{color:var(--err);border-color:var(--err-line);background:var(--err-bg)}
+.icon-svg{width:15px;height:15px;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinning .icon-spin{animation:spin .8s linear infinite}
+
+/* Status bar */
+.status-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px 14px;
+  flex-wrap:wrap;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:9px 12px;margin-bottom:14px;font-size:12.5px;color:var(--muted);
+}
+.status-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.live-dot{
+  width:8px;height:8px;border-radius:50%;background:#16A34A;flex:none;
+  box-shadow:0 0 0 3px rgba(22,163,74,0.16);
+}
+.status-bar strong{color:var(--ink);font-weight:650}
+.status-window{font-size:12px;color:var(--muted)}
+
+/* Controls row: window toggle */
+.window-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;margin-bottom:14px;
+}
+.segmented{
+  display:inline-flex;background:var(--sand);border:1px solid var(--line);
+  border-radius:12px;padding:3px;gap:2px;width:100%;max-width:340px;
+}
+.seg-btn{
+  flex:1;height:36px;padding:0 14px;border:none;border-radius:9px;
+  background:transparent;color:var(--muted);font-size:13.5px;font-weight:650;
+  transition:background .15s,color .15s,box-shadow .15s;
+}
+.seg-btn.active{
+  background:var(--card);color:var(--green-d);
+  box-shadow:0 1px 3px rgba(15,23,42,0.08);
+}
+.legend-inline{display:flex;align-items:center;gap:14px;font-size:12.5px;color:var(--muted);font-weight:600}
+.legend-inline .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.sw-ar{background:var(--green)}
+.sw-en{background:var(--gold)}
+
+/* Error toast inside dash */
+.banner-err{
+  margin-bottom:14px;padding:10px 14px;border-radius:12px;
+  background:var(--err-bg);border:1px solid var(--err-line);
+  color:var(--err);font-size:13px;font-weight:550;
+}
+
+/* KPI grid */
+.kpi-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  margin-bottom:14px;
+}
+@media(min-width:760px){.kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 14px 13px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:4px;min-width:0;
+}
+.kpi-accent{background:linear-gradient(180deg,#F5FBF8 0%,#FFFFFF 100%);border-color:rgba(14,90,67,0.22)}
+.kpi-label{font-size:12px;font-weight:650;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-value{font-size:28px;font-weight:800;color:var(--ink);letter-spacing:-0.025em;line-height:1.15}
+.kpi-accent .kpi-value{color:var(--green-d)}
+.kpi-sub{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Cards */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 14px 14px;box-shadow:var(--shadow);margin-bottom:14px;
+}
+@media(min-width:640px){.card{padding:18px 18px 16px}}
+.card-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;margin-bottom:12px;
+}
+.card-title{font-size:15.5px;font-weight:750;color:var(--ink);letter-spacing:-0.01em}
+.card-sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* Metric selector chips */
+.chip-row{
+  display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  padding-bottom:4px;margin-bottom:10px;scrollbar-width:none;
+}
+.chip-row::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;height:32px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--line);background:#FCFAF6;color:var(--muted);
+  font-size:12.5px;font-weight:650;white-space:nowrap;
+  transition:all .15s;
+}
+.chip:hover{border-color:var(--green);color:var(--green-d)}
+.chip.active{background:var(--green);border-color:var(--green);color:#fff}
+
+.chart-box{position:relative;width:100%;height:240px}
+@media(min-width:640px){.chart-box{height:270px}}
+.chart-box-bar{position:relative;width:100%;height:250px}
+@media(min-width:640px){.chart-box-bar{height:270px}}
+.chart-fallback{
+  display:flex;align-items:center;justify-content:center;
+  height:100%;font-size:13px;color:var(--muted);
+  background:#FCFAF6;border:1px dashed var(--line);border-radius:12px;
+  padding:16px;text-align:center;
+}
+
+/* Comparison table */
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.metrics-table{
+  width:100%;border-collapse:collapse;font-size:13.5px;
+}
+.metrics-table th{
+  text-align:right;font-size:11.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;
+  color:var(--muted);padding:9px 8px;border-bottom:1.5px solid var(--line);white-space:nowrap;
+}
+.metrics-table th:first-child{text-align:left;padding-left:2px}
+.metrics-table td{
+  padding:11px 8px;border-bottom:1px solid var(--line-soft);text-align:right;white-space:nowrap;
+}
+.metrics-table td:first-child{
+  text-align:left;padding-left:2px;white-space:normal;color:var(--ink);font-weight:550;line-height:1.3;
+}
+.metrics-table tr:last-child td{border-bottom:none}
+.metrics-table td.col-ar{color:var(--green-d);font-weight:650}
+.metrics-table td.col-en{color:var(--gold-d);font-weight:650}
+.metrics-table td.col-all{color:var(--ink);font-weight:750}
+.metrics-table tr.row-highlight td{background:rgba(14,90,67,0.035)}
+.metrics-table tr.row-divider td{border-top:1.5px solid var(--line)}
+.row-tag{
+  display:inline-block;margin-left:5px;font-size:10.5px;font-weight:650;
+  color:var(--muted);background:var(--sand);border-radius:999px;padding:1px 6px;vertical-align:1px;
+}
+@media(max-width:420px){
+  table.metrics-table{font-size:12.5px}
+  .metrics-table th,.metrics-table td{padding:9px 5px}
+  .metrics-table th:first-child{font-size:10.5px}
+}
+
+/* Footnote */
+.footnote{
+  margin-top:4px;padding:12px 14px;border-radius:12px;
+  background:var(--sand);border:1px solid var(--line);
+  font-size:12px;color:var(--muted);line-height:1.6;
+}
+.footnote strong{color:var(--ink);font-weight:650}
+.privacy-line{
+  margin-top:8px;padding-top:8px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+</style>
+</head>
+<body>
+
+<!-- PRIVATE LOCK SCREEN (zero metrics in static HTML) -->
+<main id="lockScreen" class="lock-shell">
+  <div class="lock-card">
+    <div class="lock-head">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="19" stroke="#F1CF8A" stroke-width="6" stroke-dasharray="86 34" transform="rotate(-90 32 32)" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Kalori SA</h1>
+        <p>Waitlist Dashboard</p>
+      </div>
+    </div>
+    <div class="lock-badge">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      Private access only
+    </div>
+    <p class="lock-copy">Enter your dashboard access key to view live waitlist traffic and signup metrics. Nothing is loaded or stored in this page without authentication.</p>
+    <form id="unlockForm" autocomplete="off">
+      <label class="field-label" for="keyInput">Access key</label>
+      <div class="key-row">
+        <input id="keyInput" class="key-input" type="password" placeholder="Paste access key" required autocomplete="off" spellcheck="false" autocapitalize="none">
+        <button id="toggleVis" class="toggle-vis" type="button" aria-label="Show access key">Show</button>
+      </div>
+      <button id="unlockBtn" class="btn-primary" type="submit">Unlock dashboard</button>
+      <div id="lockErr" class="lock-err hidden" role="alert"></div>
+    </form>
+    <div class="lock-foot">Saved locally on this device until you tap Lock.</div>
+  </div>
+</main>
+
+<!-- AUTHENTICATED DASHBOARD (populated strictly from /api/metrics after Bearer auth) -->
+<div id="dash" class="wrap hidden">
+  <header class="topbar">
+    <div class="brand-row">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="19" stroke="#F1CF8A" stroke-width="6" stroke-dasharray="86 34" transform="rotate(-90 32 32)" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-title">
+        <div class="name-line">
+          <h1>Waitlist Dashboard</h1>
+          <span class="pill-private">Private</span>
+        </div>
+        <span class="sub">kalorisa.app · Arabic / &amp; English /en/</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="refreshBtn" class="btn-ghost" type="button" aria-label="Refresh metrics">
+        <svg class="icon-svg icon-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+          <polyline points="21 3 21 9 15 9"></polyline>
+        </svg>
+        <span>Refresh</span>
+      </button>
+      <button id="lockBtn" class="btn-ghost btn-lock" type="button" aria-label="Lock dashboard">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Lock</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="status-bar">
+    <div class="status-left">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>Last updated: <strong id="lastUpdated" class="num">—</strong></span>
+      <span id="autoStatus">· Auto · 60s</span>
+    </div>
+    <div id="windowRange" class="status-window num"></div>
+  </div>
+
+  <div id="dashErr" class="banner-err hidden" role="alert"></div>
+
+  <div class="window-bar">
+    <div class="segmented" role="tablist" aria-label="Time window">
+      <button id="tab24h" class="seg-btn active" type="button" role="tab" aria-selected="true" data-window="last_24h">Past 24 hours</button>
+      <button id="tabAll" class="seg-btn" type="button" role="tab" aria-selected="false" data-window="all_time">All-time</button>
+    </div>
+    <div class="legend-inline">
+      <span><i class="sw sw-ar"></i>Arabic /</span>
+      <span><i class="sw sw-en"></i>English /en/</span>
+    </div>
+  </div>
+
+  <section class="kpi-grid" aria-label="Key metrics">
+    <div class="kpi kpi-accent">
+      <span class="kpi-label">Real-browser loads</span>
+      <span id="kpiReal" class="kpi-value num">—</span>
+      <span id="kpiRealSub" class="kpi-sub num"></span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Instagram clicks</span>
+      <span id="kpiIg" class="kpi-value num">—</span>
+      <span id="kpiIgSub" class="kpi-sub num"></span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">iPhone loads</span>
+      <span id="kpiIphone" class="kpi-value num">—</span>
+      <span id="kpiIphoneSub" class="kpi-sub num"></span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Waitlist signups</span>
+      <span id="kpiSignups" class="kpi-value num">—</span>
+      <span id="kpiSignupsSub" class="kpi-sub num"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 id="tsTitle" class="card-title">Hourly trend (AST)</h2>
+        <p id="tsSub" class="card-sub">Arabic / vs English /en/ across the past 24 hours</p>
+      </div>
+    </div>
+    <div class="chip-row" role="tablist" aria-label="Trend metric">
+      <button class="chip active" type="button" data-metric="real_browser_loads">Real-browser</button>
+      <button class="chip" type="button" data-metric="instagram_clicks">Instagram</button>
+      <button class="chip" type="button" data-metric="iphone_loads">iPhone</button>
+      <button class="chip" type="button" data-metric="sa_real_browser_loads">Saudi Arabia</button>
+      <button class="chip" type="button" data-metric="total_loads">Total loads</button>
+      <button class="chip" type="button" data-metric="new_signups">Signups</button>
+    </div>
+    <div class="chart-box">
+      <canvas id="trendChart" aria-label="Time series trend chart"></canvas>
+      <div id="trendFallback" class="chart-fallback hidden">Charts could not load right now — KPI cards and table below are live.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Funnel comparison</h2>
+        <p id="barSub" class="card-sub">Arabic / vs English /en/ — Past 24 hours</p>
+      </div>
+    </div>
+    <div class="chart-box-bar">
+      <canvas id="funnelChart" aria-label="Funnel comparison bar chart"></canvas>
+      <div id="barFallback" class="chart-fallback hidden">Charts could not load right now — KPI cards and table below are live.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 id="tableTitle" class="card-title">Summary breakdown — Past 24 hours</h2>
+        <p class="card-sub">Matching the daily 8:33 AM AST report format</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="metrics-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Arabic /</th>
+            <th>English /en/</th>
+            <th>Combined</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footnote">
+    <p><strong>How to read these numbers:</strong> Total loads include bots, curl checks, and link previews (served HTTP 200/304 GET requests). Real-browser loads exclude them, and iPhone and Saudi Arabia figures are counted within real-browser loads. All timestamps and buckets use <strong>Asia/Riyadh (AST, UTC+3)</strong>.</p>
+    <div class="privacy-line">
+      <span>Aggregate counts only · Zero emails, IPs, or personal data exposed</span>
+      <span id="earliestNote" class="num"></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var API_URL = "https://kalorisa.app/api/metrics";
+  var STORAGE_KEY = "kalorisa_dash_key";
+  var REFRESH_MS = 60000;
+  var AR_COLOR = "#0E5A43";
+  var AR_FILL = "rgba(14, 90, 67, 0.14)";
+  var EN_COLOR = "#B8862B";
+  var EN_FILL = "rgba(184, 134, 43, 0.14)";
+
+  var METRIC_LABELS = {
+    real_browser_loads: "Real-browser loads",
+    instagram_clicks: "Instagram in-app clicks",
+    iphone_loads: "iPhone loads",
+    sa_real_browser_loads: "Saudi Arabia real-browser loads",
+    total_loads: "Total loads",
+    new_signups: "New waitlist signups"
+  };
+
+  var state = {
+    key: null,
+    data: null,
+    windowMode: "last_24h",
+    trendMetric: "real_browser_loads",
+    timerId: null,
+    lastFetchAt: 0,
+    fetching: false,
+    trendChart: null,
+    funnelChart: null
+  };
+
+  var el = {
+    lockScreen: document.getElementById("lockScreen"),
+    dash: document.getElementById("dash"),
+    unlockForm: document.getElementById("unlockForm"),
+    keyInput: document.getElementById("keyInput"),
+    toggleVis: document.getElementById("toggleVis"),
+    unlockBtn: document.getElementById("unlockBtn"),
+    lockErr: document.getElementById("lockErr"),
+    refreshBtn: document.getElementById("refreshBtn"),
+    lockBtn: document.getElementById("lockBtn"),
+    dashErr: document.getElementById("dashErr"),
+    lastUpdated: document.getElementById("lastUpdated"),
+    windowRange: document.getElementById("windowRange"),
+    tab24h: document.getElementById("tab24h"),
+    tabAll: document.getElementById("tabAll"),
+    kpiReal: document.getElementById("kpiReal"),
+    kpiRealSub: document.getElementById("kpiRealSub"),
+    kpiIg: document.getElementById("kpiIg"),
+    kpiIgSub: document.getElementById("kpiIgSub"),
+    kpiIphone: document.getElementById("kpiIphone"),
+    kpiIphoneSub: document.getElementById("kpiIphoneSub"),
+    kpiSignups: document.getElementById("kpiSignups"),
+    kpiSignupsSub: document.getElementById("kpiSignupsSub"),
+    tsTitle: document.getElementById("tsTitle"),
+    tsSub: document.getElementById("tsSub"),
+    barSub: document.getElementById("barSub"),
+    tableTitle: document.getElementById("tableTitle"),
+    tableBody: document.getElementById("tableBody"),
+    earliestNote: document.getElementById("earliestNote"),
+    trendCanvas: document.getElementById("trendChart"),
+    funnelCanvas: document.getElementById("funnelChart"),
+    trendFallback: document.getElementById("trendFallback"),
+    barFallback: document.getElementById("barFallback")
+  };
+
+  var astTimeFmt = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Riyadh",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true
+  });
+
+  var astShortFmt = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Riyadh",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true
+  });
+
+  function fmtNum(v) {
+    return Number(v || 0).toLocaleString("en-US");
+  }
+
+  function fmtAst(iso) {
+    if (!iso) return "—";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "—";
+    return astTimeFmt.format(d).replace(/am|pm/i, function (m) { return m.toUpperCase(); }) + " AST";
+  }
+
+  function fmtAstShort(iso) {
+    if (!iso) return "—";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "—";
+    return astShortFmt.format(d).replace(/am|pm/i, function (m) { return m.toUpperCase(); }) + " AST";
+  }
+
+  function showLockErr(msg) {
+    if (!msg) {
+      el.lockErr.textContent = "";
+      el.lockErr.classList.add("hidden");
+      return;
+    }
+    el.lockErr.textContent = msg;
+    el.lockErr.classList.remove("hidden");
+  }
+
+  function showDashErr(msg) {
+    if (!msg) {
+      el.dashErr.textContent = "";
+      el.dashErr.classList.add("hidden");
+      return;
+    }
+    el.dashErr.textContent = msg;
+    el.dashErr.classList.remove("hidden");
+  }
+
+  function destroyCharts() {
+    if (state.trendChart) { state.trendChart.destroy(); state.trendChart = null; }
+    if (state.funnelChart) { state.funnelChart.destroy(); state.funnelChart = null; }
+  }
+
+  function stopTimer() {
+    if (state.timerId !== null) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+  }
+
+  function startTimer() {
+    stopTimer();
+    state.timerId = setInterval(function () {
+      if (state.key && document.visibilityState === "visible") {
+        loadMetrics(state.key, { silent: true });
+      }
+    }, REFRESH_MS);
+  }
+
+  function lockDashboard(reason) {
+    stopTimer();
+    destroyCharts();
+    state.key = null;
+    state.data = null;
+    state.lastFetchAt = 0;
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    el.tableBody.innerHTML = "";
+    el.kpiReal.textContent = "—";
+    el.kpiIg.textContent = "—";
+    el.kpiIphone.textContent = "—";
+    el.kpiSignups.textContent = "—";
+    el.lastUpdated.textContent = "—";
+    el.windowRange.textContent = "";
+    el.dash.classList.add("hidden");
+    el.lockScreen.classList.remove("hidden");
+    el.keyInput.value = "";
+    showDashErr("");
+    showLockErr(reason || "");
+  }
+
+  function showDashboard() {
+    el.lockScreen.classList.add("hidden");
+    el.dash.classList.remove("hidden");
+    showLockErr("");
+    startTimer();
+  }
+
+  async function loadMetrics(key, opts) {
+    opts = opts || {};
+    if (state.fetching) return false;
+    state.fetching = true;
+
+    if (!opts.silent && el.dash.classList.contains("hidden")) {
+      el.unlockBtn.disabled = true;
+      el.unlockBtn.textContent = "Checking key…";
+    } else {
+      el.refreshBtn.disabled = true;
+      el.refreshBtn.classList.add("spinning");
+    }
+
+    try {
+      var res = await fetch(API_URL, {
+        method: "GET",
+        headers: {
+          "Authorization": "Bearer " + key,
+          "Accept": "application/json"
+        },
+        cache: "no-store",
+        mode: "cors"
+      });
+
+      if (res.status === 401 || res.status === 403) {
+        if (!el.dash.classList.contains("hidden")) {
+          lockDashboard("Access key was rejected or rotated. Enter your current key.");
+        } else {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          showLockErr("Invalid access key. Please try again.");
+        }
+        return false;
+      }
+      if (!res.ok) {
+        throw new Error("API returned HTTP " + res.status);
+      }
+
+      var data = await res.json();
+      if (!data || !data.ok) {
+        throw new Error("Unexpected response from metrics API.");
+      }
+
+      state.key = key;
+      state.data = data;
+      state.lastFetchAt = Date.now();
+      try { localStorage.setItem(STORAGE_KEY, key); } catch (e) {}
+
+      if (el.dash.classList.contains("hidden")) showDashboard();
+      showDashErr("");
+      render();
+      return true;
+    } catch (err) {
+      var msg = (err && err.message) ? err.message : "Network error while loading metrics.";
+      if (!el.dash.classList.contains("hidden")) {
+        showDashErr("Could not refresh metrics: " + msg);
+      } else {
+        showLockErr("Could not reach the metrics API: " + msg);
+      }
+      return false;
+    } finally {
+      state.fetching = false;
+      el.unlockBtn.disabled = false;
+      el.unlockBtn.textContent = "Unlock dashboard";
+      el.refreshBtn.disabled = false;
+      el.refreshBtn.classList.remove("spinning");
+    }
+  }
+
+  function render() {
+    var d = state.data;
+    if (!d) return;
+    var is24 = state.windowMode === "last_24h";
+    var w = is24 ? d.last_24h : d.all_time;
+    var ar = w.ar, en = w.en, comb = w.combined;
+
+    // Header timestamps
+    el.lastUpdated.textContent = fmtAst(d.generated_at);
+    if (is24) {
+      el.windowRange.textContent = fmtAstShort(d.window_start) + " → " + fmtAstShort(d.window_end);
+    } else {
+      el.windowRange.textContent = (d.earliest_recorded_at ? fmtAstShort(d.earliest_recorded_at) : "Launch") + " → " + fmtAstShort(d.window_end);
+    }
+    el.earliestNote.textContent = d.earliest_recorded_at ? ("Tracking since " + fmtAstShort(d.earliest_recorded_at)) : "";
+
+    // Window toggle state
+    el.tab24h.classList.toggle("active", is24);
+    el.tab24h.setAttribute("aria-selected", String(is24));
+    el.tabAll.classList.toggle("active", !is24);
+    el.tabAll.setAttribute("aria-selected", String(!is24));
+
+    // KPI cards
+    el.kpiReal.textContent = fmtNum(comb.real_browser_loads);
+    el.kpiRealSub.textContent = fmtNum(comb.sa_real_browser_loads) + " SA · " + fmtNum(comb.iphone_loads) + " iPhone";
+
+    el.kpiIg.textContent = fmtNum(comb.instagram_clicks);
+    var igPct = comb.real_browser_loads > 0 ? Math.round((comb.instagram_clicks / comb.real_browser_loads) * 100) : 0;
+    el.kpiIgSub.textContent = igPct + "% of real visits";
+
+    el.kpiIphone.textContent = fmtNum(comb.iphone_loads);
+    el.kpiIphoneSub.textContent = fmtNum(ar.iphone_loads) + " AR · " + fmtNum(en.iphone_loads) + " EN";
+
+    el.kpiSignups.textContent = fmtNum(comb.live_signups_all_time);
+    el.kpiSignupsSub.textContent = "+" + fmtNum(d.last_24h.combined.new_signups) + " in past 24h";
+
+    // Comparison table (exact 8:33 AM AST report format)
+    el.tableTitle.textContent = is24 ? "Summary breakdown — Past 24 hours" : "Summary breakdown — All-time";
+    var rows = [
+      { label: "Total loads", ar: ar.total_loads, en: en.total_loads, all: comb.total_loads },
+      { label: "Real-browser loads", ar: ar.real_browser_loads, en: en.real_browser_loads, all: comb.real_browser_loads, highlight: true },
+      { label: "iPhone loads", ar: ar.iphone_loads, en: en.iphone_loads, all: comb.iphone_loads },
+      { label: "Instagram in-app clicks", ar: ar.instagram_clicks, en: en.instagram_clicks, all: comb.instagram_clicks },
+      { label: "Saudi Arabia real-browser loads", ar: ar.sa_real_browser_loads, en: en.sa_real_browser_loads, all: comb.sa_real_browser_loads },
+      {
+        label: "New waitlist signups",
+        tag: is24 ? "24h" : "all-time",
+        ar: ar.new_signups, en: en.new_signups, all: comb.new_signups,
+        divider: true
+      },
+      {
+        label: "Live waitlist signups",
+        tag: "all-time",
+        ar: ar.live_signups_all_time, en: en.live_signups_all_time, all: comb.live_signups_all_time,
+        highlight: true
+      }
+    ];
+
+    el.tableBody.innerHTML = rows.map(function (r) {
+      var cls = [r.highlight ? "row-highlight" : "", r.divider ? "row-divider" : ""].filter(Boolean).join(" ");
+      var tag = r.tag ? '<span class="row-tag">' + r.tag + "</span>" : "";
+      return '<tr class="' + cls + '">' +
+        "<td>" + r.label + tag + "</td>" +
+        '<td class="col-ar num">' + fmtNum(r.ar) + "</td>" +
+        '<td class="col-en num">' + fmtNum(r.en) + "</td>" +
+        '<td class="col-all num">' + fmtNum(r.all) + "</td>" +
+        "</tr>";
+    }).join("");
+
+    // Render charts
+    el.tsTitle.textContent = is24 ? "Hourly trend (AST)" : "Daily trend (AST)";
+    var metricName = METRIC_LABELS[state.trendMetric] || "Metric";
+    el.tsSub.textContent = metricName + " — Arabic / vs English /en/" + (is24 ? " (past 24 hours)" : " (all-time)");
+    el.barSub.textContent = "Arabic / vs English /en/ — " + (is24 ? "Past 24 hours" : "All-time");
+
+    renderCharts();
+  }
+
+  function renderCharts() {
+    var d = state.data;
+    if (!d) return;
+    if (typeof window.Chart === "undefined") {
+      el.trendCanvas.classList.add("hidden");
+      el.funnelCanvas.classList.add("hidden");
+      el.trendFallback.classList.remove("hidden");
+      el.barFallback.classList.remove("hidden");
+      return;
+    }
+    el.trendCanvas.classList.remove("hidden");
+    el.funnelCanvas.classList.remove("hidden");
+    el.trendFallback.classList.add("hidden");
+    el.barFallback.classList.add("hidden");
+
+    var is24 = state.windowMode === "last_24h";
+    var metric = state.trendMetric;
+    var series = is24 ? (d.hourly_24h || []) : (d.daily_all_time || []);
+    var labels = series.map(function (b) { return b.label_ast; });
+    var tooltipTitles = series.map(function (b) { return is24 ? b.full_label_ast : (b.label_ast + " (AST)"); });
+    var arSeries = series.map(function (b) { return Number((b.ar && b.ar[metric]) || 0); });
+    var enSeries = series.map(function (b) { return Number((b.en && b.en[metric]) || 0); });
+
+    if (state.trendChart) state.trendChart.destroy();
+    var tCtx = el.trendCanvas.getContext("2d");
+    state.trendChart = new Chart(tCtx, {
+      type: "line",
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: "Arabic /",
+            data: arSeries,
+            borderColor: AR_COLOR,
+            backgroundColor: AR_FILL,
+            borderWidth: 2.2,
+            fill: true,
+            tension: 0.32,
+            pointRadius: series.length <= 10 ? 4 : 2,
+            pointHoverRadius: 5,
+            pointBackgroundColor: AR_COLOR,
+            pointBorderColor: "#FFFFFF",
+            pointBorderWidth: 1.5
+          },
+          {
+            label: "English /en/",
+            data: enSeries,
+            borderColor: EN_COLOR,
+            backgroundColor: EN_FILL,
+            borderWidth: 2.2,
+            fill: true,
+            tension: 0.32,
+            pointRadius: series.length <= 10 ? 4 : 2,
+            pointHoverRadius: 5,
+            pointBackgroundColor: EN_COLOR,
+            pointBorderColor: "#FFFFFF",
+            pointBorderWidth: 1.5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#1A202C",
+            titleColor: "#F7F4EE",
+            bodyColor: "#FFFFFF",
+            padding: 10,
+            cornerRadius: 10,
+            displayColors: true,
+            boxWidth: 8,
+            boxHeight: 8,
+            callbacks: {
+              title: function (items) {
+                var idx = items && items.length ? items[0].dataIndex : 0;
+                return tooltipTitles[idx] || "";
+              },
+              afterBody: function (items) {
+                if (!items || items.length < 2) return "";
+                var sum = Number(items[0].parsed.y || 0) + Number(items[1].parsed.y || 0);
+                return "Combined: " + fmtNum(sum);
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: {
+              color: "#5B6472",
+              font: { size: 11 },
+              maxRotation: 0,
+              autoSkip: true,
+              maxTicksLimit: is24 ? 6 : 7
+            }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: "rgba(228,222,210,0.75)" },
+            border: { display: false },
+            ticks: {
+              color: "#5B6472",
+              font: { size: 11 },
+              precision: 0,
+              maxTicksLimit: 5
+            }
+          }
+        }
+      }
+    });
+
+    // Grouped bar chart: funnel comparison
+    var w = is24 ? d.last_24h : d.all_time;
+    var funnelLabels = ["Total", "Real", "Saudi", "iPhone", "Instagram", "Signups"];
+    var arFunnel = [
+      w.ar.total_loads,
+      w.ar.real_browser_loads,
+      w.ar.sa_real_browser_loads,
+      w.ar.iphone_loads,
+      w.ar.instagram_clicks,
+      w.ar.new_signups
+    ];
+    var enFunnel = [
+      w.en.total_loads,
+      w.en.real_browser_loads,
+      w.en.sa_real_browser_loads,
+      w.en.iphone_loads,
+      w.en.instagram_clicks,
+      w.en.new_signups
+    ];
+
+    if (state.funnelChart) state.funnelChart.destroy();
+    var fCtx = el.funnelCanvas.getContext("2d");
+    state.funnelChart = new Chart(fCtx, {
+      type: "bar",
+      data: {
+        labels: funnelLabels,
+        datasets: [
+          {
+            label: "Arabic /",
+            data: arFunnel,
+            backgroundColor: AR_COLOR,
+            borderRadius: 6,
+            borderSkipped: false,
+            maxBarThickness: 28
+          },
+          {
+            label: "English /en/",
+            data: enFunnel,
+            backgroundColor: EN_COLOR,
+            borderRadius: 6,
+            borderSkipped: false,
+            maxBarThickness: 28
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#1A202C",
+            titleColor: "#F7F4EE",
+            bodyColor: "#FFFFFF",
+            padding: 10,
+            cornerRadius: 10,
+            displayColors: true,
+            boxWidth: 8,
+            boxHeight: 8,
+            callbacks: {
+              label: function (ctx) {
+                var val = Number(ctx.parsed.y || 0);
+                var isAr = ctx.datasetIndex === 0;
+                var base = ctx.dataIndex === 0 ? null : (isAr ? w.ar.total_loads : w.en.total_loads);
+                var realBase = ctx.dataIndex >= 2 ? (isAr ? w.ar.real_browser_loads : w.en.real_browser_loads) : null;
+                var suffix = "";
+                if (realBase && realBase > 0) {
+                  suffix = " (" + Math.round((val / realBase) * 100) + "% of real)";
+                } else if (base && base > 0) {
+                  suffix = " (" + Math.round((val / base) * 100) + "% of total)";
+                }
+                return ctx.dataset.label + ": " + fmtNum(val) + suffix;
+              },
+              afterBody: function (items) {
+                if (!items || items.length < 2) return "";
+                var sum = Number(items[0].parsed.y || 0) + Number(items[1].parsed.y || 0);
+                return "Combined: " + fmtNum(sum);
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: "#1A202C", font: { size: 11.5, weight: "600" } }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: "rgba(228,222,210,0.75)" },
+            border: { display: false },
+            ticks: { color: "#5B6472", font: { size: 11 }, precision: 0, maxTicksLimit: 5 }
+          }
+        }
+      }
+    });
+  }
+
+  // Event wiring
+  el.toggleVis.addEventListener("click", function () {
+    var hidden = el.keyInput.type === "password";
+    el.keyInput.type = hidden ? "text" : "password";
+    el.toggleVis.textContent = hidden ? "Hide" : "Show";
+  });
+
+  el.unlockForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var key = el.keyInput.value.trim();
+    if (!key) {
+      showLockErr("Please enter your access key.");
+      return;
+    }
+    showLockErr("");
+    loadMetrics(key);
+  });
+
+  el.refreshBtn.addEventListener("click", function () {
+    if (state.key) loadMetrics(state.key);
+  });
+
+  el.lockBtn.addEventListener("click", function () {
+    lockDashboard("");
+  });
+
+  [el.tab24h, el.tabAll].forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var mode = btn.getAttribute("data-window");
+      if (mode && mode !== state.windowMode) {
+        state.windowMode = mode;
+        render();
+      }
+    });
+  });
+
+  var chips = document.querySelectorAll(".chip[data-metric]");
+  Array.prototype.forEach.call(chips, function (chip) {
+    chip.addEventListener("click", function () {
+      var m = chip.getAttribute("data-metric");
+      if (!m || m === state.trendMetric) return;
+      state.trendMetric = m;
+      Array.prototype.forEach.call(chips, function (c) { c.classList.toggle("active", c === chip); });
+      if (state.data) render();
+    });
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && state.key && Date.now() - state.lastFetchAt >= REFRESH_MS) {
+      loadMetrics(state.key, { silent: true });
+    }
+  });
+
+  // Re-render charts once deferred Chart.js finishes loading
+  window.addEventListener("load", function () {
+    if (state.data && !state.trendChart) renderCharts();
+  });
+
+  // Auto-unlock via #key= fragment (immediately stripped via history.replaceState) or saved localStorage key
+  function extractHashKey() {
+    var h = window.location.hash || "";
+    if (!h) return null;
+    var match = h.match(/(?:^#|&)key=([^&]+)/);
+    if (!match) return null;
+    try {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch (e) {}
+    try { return decodeURIComponent(match[1]).trim(); } catch (e) { return match[1].trim(); }
+  }
+
+  var initialKey = extractHashKey();
+  if (!initialKey) {
+    try { initialKey = (localStorage.getItem(STORAGE_KEY) || "").trim(); } catch (e) { initialKey = ""; }
+  }
+  if (initialKey) {
+    loadMetrics(initialKey);
+  }
+})();
+</script>
+</body>
+</html>
