@@ -555,6 +555,14 @@ const CONFIG = {
     var visibleMs = 0;
     var visibleSince = document.visibilityState === "visible" ? now() : null;
     var maxScroll = 0, clicks = 0, ctaClicks = 0, emailFocused = 0, submitAttempted = 0;
+    var sourceInfo = { utm_source: "", ttclid: "", referrer: "", page_url: "" };
+    try {
+      var sq = new URLSearchParams(location.search || "");
+      sourceInfo.utm_source = String(sq.get("utm_source") || "").slice(0, 80);
+      sourceInfo.ttclid = String(sq.get("ttclid") || "").slice(0, 200);
+      sourceInfo.referrer = String(document.referrer || "").slice(0, 300);
+      sourceInfo.page_url = String(location.href || "").slice(0, 500);
+    } catch (eSrc) {}
     var lastSent = "";
 
     function dwell() {
@@ -578,7 +586,9 @@ const CONFIG = {
         session_id: sid, lang: lang, path: pagePath,
         dwell_ms: dwell(), max_scroll_pct: maxScroll,
         total_clicks: clicks, cta_clicks: ctaClicks,
-        email_focused: emailFocused, submit_attempted: submitAttempted
+        email_focused: emailFocused, submit_attempted: submitAttempted,
+        utm_source: sourceInfo.utm_source, ttclid: sourceInfo.ttclid,
+        referrer: sourceInfo.referrer, page_url: sourceInfo.page_url
       });
     }
     function send(force) {
