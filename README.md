@@ -1,47 +1,32 @@
-# Mizan (ميزان) — bilingual waitlist landing page
+# Kalori SA (كالوري السعودية) — bilingual launch landing page
 
-Static, standalone landing page for the Mizan Arabic-first iPhone calorie tracker.
-Live: https://mformoiz.github.io/mizan-waitlist/
+Static, standalone landing page for the Kalori SA Arabic-first iPhone calorie and macro tracker.
+Live: https://kalorisa.app/ (Arabic, default) and https://kalorisa.app/en/ (English).
 
 - Arabic (RTL) by default, with an English toggle (top of page). The choice is remembered in the browser.
-- One form: free TestFlight waitlist plus 3 quick qualification questions (current calorie app, most important feature, willingness to pay SAR 79/year), answered with 1-tap pill buttons. No payment and no card details are collected anywhere.
-- No build step, no dependencies other than Google Fonts.
+- Primary call to action: Download on the App Store (`https://apps.apple.com/sa/app/kalori-sa/id6850306738`).
+- No build step. Cairo is self-hosted in `fonts/`.
 
 ## Files
-- index.html — the whole site (HTML + CSS + JS in one file).
-- .nojekyll — tells GitHub Pages to serve files as-is.
+- `index.html` — Arabic launch page.
+- `en/index.html` — English launch page.
+- `CNAME` — custom domain `kalorisa.app`.
+- `.nojekyll` — tells GitHub Pages to serve files as-is.
+- `privacy/`, `terms/`, `support/` — legal and support pages used by the App Store listing.
 
-## Connecting lead capture
-Open index.html and find the MIZAN_CONFIG object near the top of the <script> block:
+## Waitlist backend
+The previous waitlist form is unlinked from the public pages. The Cloudflare Worker endpoints stay in place so existing signup data is preserved:
 
-    const MIZAN_CONFIG = {
-      formEndpoint: "",
-      whatsappNumber: ""
-    };
+- `POST /api/waitlist`
+- `POST /api/engagement`
 
-**Option A — WhatsApp button.** Set whatsappNumber to your WhatsApp number in international format, digits only (country code first, no "+", spaces or leading zero), e.g. "9665XXXXXXXX". After submitting, visitors see a one-tap button that opens WhatsApp with a prefilled message (in their language) containing their name, contact, and their 3 answers.
-
-**Option B — form endpoint / webhook.** Set formEndpoint to a URL that accepts a JSON POST. Every submission is then sent automatically as JSON:
-
-    { "type": "waitlist", "name": "...", "contact": "...", "currentApp": "...", "topFeature": "...", "willingnessToPay": "...", "language": "ar" | "en", "pageLanguage": "ar" | "en", "source": "mizan-waitlist-pages", "submittedAt": "ISO date" }
-
-Answer keys:
-- currentApp: myfitnesspal, kilo, calo_meal_plan, none_gave_up, other
-- topFeature: free_barcode_scanner, saudi_gulf_food_accuracy, fast_2tap_arabic_logging, no_ads_private_icloud
-- willingnessToPay: yes_definitely, maybe_after_free_trial, free_only
-
-The same three answers are stored in localStorage and included (as readable labels in the visitor's language) in the prefilled WhatsApp message.
-
-- **Formspree:** create a form, then use its endpoint, e.g. "https://formspree.io/f/xxxxxxx".
-- **Google Sheets via Apps Script:** create a Sheet, open Extensions → Apps Script, paste a doPost(e) that appends JSON.parse(e.postData.contents) as a row, then Deploy → New deployment → Web app (execute as you, access: anyone). Use the /exec URL as formEndpoint.
-- **Google Forms:** Google Forms does not accept JSON posts cleanly; use the Apps Script route above instead, or rely on the WhatsApp button.
-
-Both options can be enabled together. Until either is configured, submissions are saved only in the visitor's own browser (localStorage key mizan_leads_v1) and the visitor still sees a confirmation — so connect one of the options before driving traffic.
+Anonymous engagement tracking, Meta Pixel, and TikTok Pixel remain on both landing pages.
 
 ## Local preview
 
     python3 -m http.server 8000
     # open http://localhost:8000
+    # Arabic preview: set localStorage kalorisa_lang=ar, or open with an Arabic browser language
 
 ## Deploy
-Push to the main branch; GitHub Pages serves the root (/).
+Push to the `main` branch. GitHub Pages serves the site root, Cloudflare proxies `kalorisa.app`, and the `kalorisa-waitlist-api` Worker continues to handle `/api/*` plus page-load logging.
